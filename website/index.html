@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d1221">
+    <meta name="description" content="Browse Innoq's curated Android TV apps and download them directly from the web.">
+    <title>Innoq TV Store</title>
+    <link rel="icon" type="image/png" href="./icon.png">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Innoq TV Store home">
+        <img src="./icon.png" alt="" width="44" height="44">
+        <span>innoq<span class="brand-light"> store</span></span>
+      </a>
+      <nav class="header-links" aria-label="Main navigation">
+        <a href="#apps">Explore apps</a>
+        <a href="#installing">How to install</a>
+      </nav>
+      <a class="header-cta" href="#apps">Browse the store <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> A BIG-SCREEN APP EXPERIENCE</div>
+          <h1 id="hero-title">Your TV.<br>More to <span>watch.</span></h1>
+          <p>Discover apps made for your Android TV. Browse here, pick your next favourite, and download it straight to your device.</p>
+          <a class="primary-button" href="#apps">Explore TV apps <span aria-hidden="true">↓</span></a>
+          <div class="hero-note">No store app needed. Just browse and download.</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-card art-card-back"><span>▶</span></div>
+          <div class="art-card art-card-front">
+            <img src="./icon.png" alt="">
+            <span class="art-caption">ENTERTAINMENT, ON YOUR TERMS</span>
+            <span class="art-title">Made for<br>the big screen.</span>
+            <span class="art-bar"><i></i></span>
+          </div>
+          <span class="art-sparkle sparkle-one">✦</span>
+          <span class="art-sparkle sparkle-two">✳</span>
+        </div>
+      </section>
+
+      <section class="store-section" id="apps" aria-labelledby="apps-heading">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow section-eyebrow">THE INNOQ COLLECTION</div>
+            <h2 id="apps-heading">Find your next TV app</h2>
+            <p class="section-subtitle">A hand-picked lineup for the biggest screen in the house.</p>
+          </div>
+          <div class="app-count" id="app-count" aria-live="polite">Loading apps…</div>
+        </div>
+
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <span class="visually-hidden">Search TV apps</span>
+          <input id="search" type="search" placeholder="Search apps, categories and creators" autocomplete="off">
+          <kbd>SEARCH</kbd>
+        </label>
+        <div class="source-search">
+          <span class="source-search-label">SEARCH STORE CATALOGS</span>
+          <a id="play-store-search" class="source-search-link" href="https://play.google.com/store/search?q=Android%20TV%20apps&amp;c=apps" target="_blank" rel="noopener noreferrer">Google Play <span aria-hidden="true">↗</span></a>
+          <a id="aptoide-search" class="source-search-link" href="https://en.aptoide.com/search?query=Android%20TV%20apps" target="_blank" rel="noopener noreferrer">Aptoide <span aria-hidden="true">↗</span></a>
+          <span class="source-search-note">Results open at the original store. Check TV compatibility before installing.</span>
+        </div>
+
+        <div class="filter-row">
+          <div class="category-list" id="categories" aria-label="Filter by category"></div>
+          <label class="sort-label" for="sort">Sort by</label>
+          <select id="sort" aria-label="Sort apps">
+            <option value="featured">Featured</option>
+            <option value="name">Name</option>
+            <option value="category">Category</option>
+          </select>
+        </div>
+
+        <div class="app-grid" id="app-grid" aria-live="polite" aria-busy="true"></div>
+        <p class="empty-state" id="empty-state" hidden></p>
+      </section>
+
+      <section class="install-section" id="installing" aria-labelledby="install-heading">
+        <div class="install-copy">
+          <div class="eyebrow section-eyebrow">SIMPLE, STRAIGHTFORWARD, YOURS</div>
+          <h2 id="install-heading">From this page<br>to your TV.</h2>
+          <p>Find an app you like? Download it here, then open the APK on your Android TV to install. You don't need to install the Innoq store app.</p>
+        </div>
+        <ol class="install-steps">
+          <li><span>01</span><div><strong>Choose your app</strong><p>Browse the collection and select a TV-compatible app.</p></div></li>
+          <li><span>02</span><div><strong>Download the APK</strong><p>Save the app package on your Android TV or transfer it to your TV.</p></div></li>
+          <li><span>03</span><div><strong>Approve installation</strong><p>Open the APK and follow Android's prompts. Android may ask you to allow installs from your browser or file manager.</p></div></li>
+        </ol>
+      </section>
+
+      <aside class="notice">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <p>APK installation is confirmed by Android on your device; this website cannot install apps silently. Only download apps you trust. Availability and compatibility depend on your TV and the app publisher.</p>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="./">
+        <img src="./icon.png" alt="" width="32" height="32">
+        <span>innoq<span class="brand-light"> store</span></span>
+      </a>
+      <span>Made for the big screen.</span>
+      <a href="#installing">Installation help</a>
+    </footer>
+  </body>
+</html>
