@@ -1,0 +1,289 @@
+Projectivy Launcher
+FLauncher
+Leanback Launcher
+ATV Launcher
+HALauncher
+Sideload Channel Launcher 3
+Wolf Launcher
+Aerial TV
+Free My TV
+TVLauncher
+Lounge
+Arc Launcher
+Luncher
+MonLauncher
+CleanMyTV Home
+Aerial Views
+Google TV Ambient Mode
+TV Bro
+Puffin TV Browser
+BrowseHere
+JioPages for Android TV
+Open Browser
+Firefox
+Google Chrome
+Microsoft Edge
+Samsung Internet Browser
+Web Browser for LG TV
+Silk Browser
+Downloader
+Spotify
+YouTube Music
+Apple Music
+Amazon Music
+TIDAL
+Deezer
+Pandora
+TuneIn Radio
+iHeartRadio
+SiriusXM
+SoundCloud
+VLC
+Kodi
+Plexamp
+NewPipe
+Metrolist
+Mornye
+JellyBox Player
+Musicolet
+Poweramp
+AIMP
+Vivi Music
+BitChord
+Netflix
+YouTube
+Amazon Prime Video
+Disney+
+JioHotstar
+Sony LIV
+ZEE5
+ZEE5 Global
+Sun NXT
+aha
+Hoichoi
+ManoramaMAX
+Eros Now
+MX Player
+Lionsgate Play
+Apple TV
+Hulu
+Max
+Peacock
+Paramount+
+Crunchyroll
+Twitch
+Pluto TV
+Plex
+Jellyfin
+Emby
+Stremio
+SmartTube
+LibreTube
+SkyTube
+NewPipe
+CloudStream
+Kodi
+Rakuten TV
+Samsung TV Plus
+LG Channels
+Google TV Freeplay
+Xumo Play
+Tubi
+The Roku Channel
+Haystack News
+Plex Live TV
+TiviMate
+OTT Navigator IPTV
+Sparkle TV
+Televizo
+IPTV Smarters Pro
+Perfect Player IPTV
+GSE Smart IPTV
+XCIPTV Player
+OTT Player
+SS IPTV
+Smart IPTV
+IBO Player
+Nanomid Player
+DuplexPlay
+OTTPlay
+Kodi PVR IPTV Simple Client
+MyTVOnline
+MX Player
+Nova Video Player
+Just (Video) Player
+mpv-android
+Next Player
+Vimu Media Player
+X-plore File Manager
+FX File Explorer
+File Commander
+Cx File Explorer
+Amaze File Manager
+Material Files
+Solid Explorer
+Total Commander
+Send Files to TV
+LocalSend
+Nearby Share / Quick Share
+Downloader by AFTVnews
+TV File Transfer
+Syncthing
+Syncthing-Fork
+Primitive FTPd
+Google Home
+Google TV app remote
+Android TV Remote Service
+Amazon Fire TV app
+Samsung SmartThings
+LG ThinQ
+Roku mobile app
+Apple TV Remote
+AnyMote
+CetusPlay
+Button Mapper
+tvQuickActions
+ADB TV
+AIDA64
+Device Info HW
+Analiti
+Speedtest by Ookla
+WiFiman
+Fing
+AdGuard VPN
+Proton VPN
+Windscribe
+NordVPN
+Surfshark
+ExpressVPN
+Home Assistant
+Google Meet
+Zoom
+AirScreen
+AirPin(PRO)
+Web Video Caster
+BubbleUPnP
+AirReceiver
+Miracast Screen Sharing
+ApowerMirror
+LetsView
+TeamViewer QuickSupport
+RustDesk
+Google Play Store
+Aptoide TV
+F-Droid
+Droid-ify
+Obtainium
+Aurora Store
+APKUpdater
+App Manager
+SD Maid SE
+Canta
+Activity Launcher
+Button Mapper
+HALauncher
+Background Apps & Process List
+TVUsage
+StayFree
+Wakey
+Rotation Control
+Screen Rotation Control
+Wake Lock
+Caffeine
+Aerial Dream
+Photo Gallery and Screensaver
+YoWindow
+AccuWeather
+The Weather Network
+WeatherNation
+BBC News
+CNN
+Al Jazeera
+Sky News
+Reuters
+DW
+NDTV
+Aaj Tak
+ABP News
+India Today
+News18
+Republic World
+The Hindu
+ESPN
+DAZN
+FIFA+
+NBA
+NFL
+MLB
+WWE
+FanCode
+JioTV
+YuppTV
+Tata Play
+Airtel Xstream
+Dish TV Watcho
+Duolingo
+TED
+Khan Academy
+Coursera
+Udemy
+Wikipedia
+NASA
+National Geographic
+TED-Ed
+GeForce NOW
+NVIDIA SHIELD Games
+Steam Link
+Moonlight
+Xbox
+Amazon Luna
+Boosteroid
+Antstream Arcade
+RetroArch
+Lemuroid
+PPSSPP
+Dolphin Emulator
+Mupen64Plus FZ
+Aptoide Games
+Crossy Road
+Asphalt 8
+Beach Buggy Racing
+Badland
+Orbia
+Machinarium
+The Room
+Stadia
+Google Play Games
+AirConsole
+Jackbox Games
+Plexamp
+Immich
+Aves Gallery
+PhotoPrism
+Ente Photos
+Google Photos
+Amazon Photos
+Unsplash
+Puffin TV Remote
+Button Mapper
+TV Bro
+DTVfree
+DashBeam
+PCAPdroid
+ZeroTermux
+Termux
+ConnectBot
+JuiceSSH
+VNC Viewer
+AnyDesk
+openHAB
+Fully Kiosk Browser
+ScreenCloud
+Yodeck
+OptiSigns
+Xibo
+PosterBooking
+TelemetryTV
+Rise Vision
+Plex HTPC
+leanos launcher
