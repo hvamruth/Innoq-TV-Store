@@ -10,6 +10,5 @@ data class CatalogApp(
     val version: String,
     val apkUrl: String?,
     val sha256: String?,
-    val sourceStore: String?,
-    val storeUrl: String?
+    val aptoideStoreUrl: String?
 )
