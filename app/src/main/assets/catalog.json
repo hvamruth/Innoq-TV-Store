@@ -1,0 +1,2814 @@
+{
+  "apps": [
+    {
+      "id": "projectivy-launcher",
+      "name": "Projectivy Launcher",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Launchers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Projectivy+Launcher"
+    },
+    {
+      "id": "flauncher",
+      "name": "FLauncher",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Launchers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=FLauncher"
+    },
+    {
+      "id": "leanback-launcher",
+      "name": "Leanback Launcher",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Launchers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Leanback+Launcher"
+    },
+    {
+      "id": "atv-launcher",
+      "name": "ATV Launcher",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Launchers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=ATV+Launcher"
+    },
+    {
+      "id": "halauncher",
+      "name": "HALauncher",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Launchers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=HALauncher"
+    },
+    {
+      "id": "sideload-channel-launcher-3",
+      "name": "Sideload Channel Launcher 3",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Launchers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Sideload+Channel+Launcher+3"
+    },
+    {
+      "id": "wolf-launcher",
+      "name": "Wolf Launcher",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Launchers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Wolf+Launcher"
+    },
+    {
+      "id": "aerial-tv",
+      "name": "Aerial TV",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Aerial+TV"
+    },
+    {
+      "id": "free-my-tv",
+      "name": "Free My TV",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Free+My+TV"
+    },
+    {
+      "id": "tvlauncher",
+      "name": "TVLauncher",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Launchers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=TVLauncher"
+    },
+    {
+      "id": "lounge",
+      "name": "Lounge",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Lounge"
+    },
+    {
+      "id": "arc-launcher",
+      "name": "Arc Launcher",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Launchers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Arc+Launcher"
+    },
+    {
+      "id": "luncher",
+      "name": "Luncher",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Luncher"
+    },
+    {
+      "id": "monlauncher",
+      "name": "MonLauncher",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Launchers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=MonLauncher"
+    },
+    {
+      "id": "cleanmytv-home",
+      "name": "CleanMyTV Home",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Utilities",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=CleanMyTV+Home"
+    },
+    {
+      "id": "aerial-views",
+      "name": "Aerial Views",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Aerial+Views"
+    },
+    {
+      "id": "google-tv-ambient-mode",
+      "name": "Google TV Ambient Mode",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Google+TV+Ambient+Mode"
+    },
+    {
+      "id": "tv-bro",
+      "name": "TV Bro",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=TV+Bro"
+    },
+    {
+      "id": "puffin-tv-browser",
+      "name": "Puffin TV Browser",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Browsers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Puffin+TV+Browser"
+    },
+    {
+      "id": "browsehere",
+      "name": "BrowseHere",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=BrowseHere"
+    },
+    {
+      "id": "jiopages-for-android-tv",
+      "name": "JioPages for Android TV",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=JioPages+for+Android+TV"
+    },
+    {
+      "id": "open-browser",
+      "name": "Open Browser",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Browsers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Open+Browser"
+    },
+    {
+      "id": "firefox",
+      "name": "Firefox",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Browsers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Firefox"
+    },
+    {
+      "id": "google-chrome",
+      "name": "Google Chrome",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Browsers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Google+Chrome"
+    },
+    {
+      "id": "microsoft-edge",
+      "name": "Microsoft Edge",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Browsers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Microsoft+Edge"
+    },
+    {
+      "id": "samsung-internet-browser",
+      "name": "Samsung Internet Browser",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Browsers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Samsung+Internet+Browser"
+    },
+    {
+      "id": "web-browser-for-lg-tv",
+      "name": "Web Browser for LG TV",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Browsers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Web+Browser+for+LG+TV"
+    },
+    {
+      "id": "silk-browser",
+      "name": "Silk Browser",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Browsers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Silk+Browser"
+    },
+    {
+      "id": "downloader",
+      "name": "Downloader",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Downloader"
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Music",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Spotify"
+    },
+    {
+      "id": "youtube-music",
+      "name": "YouTube Music",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Music",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=YouTube+Music"
+    },
+    {
+      "id": "apple-music",
+      "name": "Apple Music",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Music",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Apple+Music"
+    },
+    {
+      "id": "amazon-music",
+      "name": "Amazon Music",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Music",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Amazon+Music"
+    },
+    {
+      "id": "tidal",
+      "name": "TIDAL",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Music",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=TIDAL"
+    },
+    {
+      "id": "deezer",
+      "name": "Deezer",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Music",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Deezer"
+    },
+    {
+      "id": "pandora",
+      "name": "Pandora",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Music",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Pandora"
+    },
+    {
+      "id": "tunein-radio",
+      "name": "TuneIn Radio",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Music",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=TuneIn+Radio"
+    },
+    {
+      "id": "iheartradio",
+      "name": "iHeartRadio",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Music",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=iHeartRadio"
+    },
+    {
+      "id": "siriusxm",
+      "name": "SiriusXM",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Music",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=SiriusXM"
+    },
+    {
+      "id": "soundcloud",
+      "name": "SoundCloud",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Music",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=SoundCloud"
+    },
+    {
+      "id": "vlc",
+      "name": "VLC",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Media Players",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=VLC"
+    },
+    {
+      "id": "kodi",
+      "name": "Kodi",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Media Players",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Kodi"
+    },
+    {
+      "id": "plexamp",
+      "name": "Plexamp",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Music",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Plexamp"
+    },
+    {
+      "id": "newpipe",
+      "name": "NewPipe",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=NewPipe"
+    },
+    {
+      "id": "metrolist",
+      "name": "Metrolist",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Metrolist"
+    },
+    {
+      "id": "mornye",
+      "name": "Mornye",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Mornye"
+    },
+    {
+      "id": "jellybox-player",
+      "name": "JellyBox Player",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=JellyBox+Player"
+    },
+    {
+      "id": "musicolet",
+      "name": "Musicolet",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Music",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Musicolet"
+    },
+    {
+      "id": "poweramp",
+      "name": "Poweramp",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Poweramp"
+    },
+    {
+      "id": "aimp",
+      "name": "AIMP",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=AIMP"
+    },
+    {
+      "id": "vivi-music",
+      "name": "Vivi Music",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Music",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Vivi+Music"
+    },
+    {
+      "id": "bitchord",
+      "name": "BitChord",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=BitChord"
+    },
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Video & Streaming",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Netflix"
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Video & Streaming",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=YouTube"
+    },
+    {
+      "id": "amazon-prime-video",
+      "name": "Amazon Prime Video",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Video & Streaming",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Amazon+Prime+Video"
+    },
+    {
+      "id": "disney",
+      "name": "Disney+",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Video & Streaming",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Disney%2B"
+    },
+    {
+      "id": "jiohotstar",
+      "name": "JioHotstar",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Video & Streaming",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=JioHotstar"
+    },
+    {
+      "id": "sony-liv",
+      "name": "Sony LIV",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Video & Streaming",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Sony+LIV"
+    },
+    {
+      "id": "zee5",
+      "name": "ZEE5",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Video & Streaming",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=ZEE5"
+    },
+    {
+      "id": "zee5-global",
+      "name": "ZEE5 Global",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Video & Streaming",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=ZEE5+Global"
+    },
+    {
+      "id": "sun-nxt",
+      "name": "Sun NXT",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Sun+NXT"
+    },
+    {
+      "id": "aha",
+      "name": "aha",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=aha"
+    },
+    {
+      "id": "hoichoi",
+      "name": "Hoichoi",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Hoichoi"
+    },
+    {
+      "id": "manoramamax",
+      "name": "ManoramaMAX",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=ManoramaMAX"
+    },
+    {
+      "id": "eros-now",
+      "name": "Eros Now",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Eros+Now"
+    },
+    {
+      "id": "mx-player",
+      "name": "MX Player",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Media Players",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=MX+Player"
+    },
+    {
+      "id": "lionsgate-play",
+      "name": "Lionsgate Play",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Video & Streaming",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Lionsgate+Play"
+    },
+    {
+      "id": "apple-tv",
+      "name": "Apple TV",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Apple+TV"
+    },
+    {
+      "id": "hulu",
+      "name": "Hulu",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Hulu"
+    },
+    {
+      "id": "max",
+      "name": "Max",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Max"
+    },
+    {
+      "id": "peacock",
+      "name": "Peacock",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Peacock"
+    },
+    {
+      "id": "paramount",
+      "name": "Paramount+",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Paramount%2B"
+    },
+    {
+      "id": "crunchyroll",
+      "name": "Crunchyroll",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Video & Streaming",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Crunchyroll"
+    },
+    {
+      "id": "twitch",
+      "name": "Twitch",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Video & Streaming",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Twitch"
+    },
+    {
+      "id": "pluto-tv",
+      "name": "Pluto TV",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Video & Streaming",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Pluto+TV"
+    },
+    {
+      "id": "plex",
+      "name": "Plex",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Media Players",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Plex"
+    },
+    {
+      "id": "jellyfin",
+      "name": "Jellyfin",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Media Players",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Jellyfin"
+    },
+    {
+      "id": "emby",
+      "name": "Emby",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Media Players",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Emby"
+    },
+    {
+      "id": "stremio",
+      "name": "Stremio",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Video & Streaming",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Stremio"
+    },
+    {
+      "id": "smarttube",
+      "name": "SmartTube",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Video & Streaming",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=SmartTube"
+    },
+    {
+      "id": "libretube",
+      "name": "LibreTube",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=LibreTube"
+    },
+    {
+      "id": "skytube",
+      "name": "SkyTube",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=SkyTube"
+    },
+    {
+      "id": "cloudstream",
+      "name": "CloudStream",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Video & Streaming",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=CloudStream"
+    },
+    {
+      "id": "rakuten-tv",
+      "name": "Rakuten TV",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Video & Streaming",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Rakuten+TV"
+    },
+    {
+      "id": "samsung-tv-plus",
+      "name": "Samsung TV Plus",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Live TV & IPTV",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Samsung+TV+Plus"
+    },
+    {
+      "id": "lg-channels",
+      "name": "LG Channels",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=LG+Channels"
+    },
+    {
+      "id": "google-tv-freeplay",
+      "name": "Google TV Freeplay",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Live TV & IPTV",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Google+TV+Freeplay"
+    },
+    {
+      "id": "xumo-play",
+      "name": "Xumo Play",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Xumo+Play"
+    },
+    {
+      "id": "tubi",
+      "name": "Tubi",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Video & Streaming",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Tubi"
+    },
+    {
+      "id": "the-roku-channel",
+      "name": "The Roku Channel",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=The+Roku+Channel"
+    },
+    {
+      "id": "haystack-news",
+      "name": "Haystack News",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "News",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Haystack+News"
+    },
+    {
+      "id": "plex-live-tv",
+      "name": "Plex Live TV",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Live TV & IPTV",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Plex+Live+TV"
+    },
+    {
+      "id": "tivimate",
+      "name": "TiviMate",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=TiviMate"
+    },
+    {
+      "id": "ott-navigator-iptv",
+      "name": "OTT Navigator IPTV",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Live TV & IPTV",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=OTT+Navigator+IPTV"
+    },
+    {
+      "id": "sparkle-tv",
+      "name": "Sparkle TV",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Sparkle+TV"
+    },
+    {
+      "id": "televizo",
+      "name": "Televizo",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Televizo"
+    },
+    {
+      "id": "iptv-smarters-pro",
+      "name": "IPTV Smarters Pro",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Live TV & IPTV",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=IPTV+Smarters+Pro"
+    },
+    {
+      "id": "perfect-player-iptv",
+      "name": "Perfect Player IPTV",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Live TV & IPTV",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Perfect+Player+IPTV"
+    },
+    {
+      "id": "gse-smart-iptv",
+      "name": "GSE Smart IPTV",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Live TV & IPTV",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=GSE+Smart+IPTV"
+    },
+    {
+      "id": "xciptv-player",
+      "name": "XCIPTV Player",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Live TV & IPTV",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=XCIPTV+Player"
+    },
+    {
+      "id": "ott-player",
+      "name": "OTT Player",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=OTT+Player"
+    },
+    {
+      "id": "ss-iptv",
+      "name": "SS IPTV",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Live TV & IPTV",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=SS+IPTV"
+    },
+    {
+      "id": "smart-iptv",
+      "name": "Smart IPTV",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Live TV & IPTV",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Smart+IPTV"
+    },
+    {
+      "id": "ibo-player",
+      "name": "IBO Player",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=IBO+Player"
+    },
+    {
+      "id": "nanomid-player",
+      "name": "Nanomid Player",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Nanomid+Player"
+    },
+    {
+      "id": "duplexplay",
+      "name": "DuplexPlay",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Media Players",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=DuplexPlay"
+    },
+    {
+      "id": "ottplay",
+      "name": "OTTPlay",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=OTTPlay"
+    },
+    {
+      "id": "kodi-pvr-iptv-simple-client",
+      "name": "Kodi PVR IPTV Simple Client",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Live TV & IPTV",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Kodi+PVR+IPTV+Simple+Client"
+    },
+    {
+      "id": "mytvonline",
+      "name": "MyTVOnline",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=MyTVOnline"
+    },
+    {
+      "id": "nova-video-player",
+      "name": "Nova Video Player",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Video & Streaming",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Nova+Video+Player"
+    },
+    {
+      "id": "just-video-player",
+      "name": "Just (Video) Player",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Video & Streaming",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Just+%28Video%29+Player"
+    },
+    {
+      "id": "mpv-android",
+      "name": "mpv-android",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Media Players",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=mpv-android"
+    },
+    {
+      "id": "next-player",
+      "name": "Next Player",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Media Players",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Next+Player"
+    },
+    {
+      "id": "vimu-media-player",
+      "name": "Vimu Media Player",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Media Players",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Vimu+Media+Player"
+    },
+    {
+      "id": "x-plore-file-manager",
+      "name": "X-plore File Manager",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "File & Device Tools",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=X-plore+File+Manager"
+    },
+    {
+      "id": "fx-file-explorer",
+      "name": "FX File Explorer",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "File & Device Tools",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=FX+File+Explorer"
+    },
+    {
+      "id": "file-commander",
+      "name": "File Commander",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "File & Device Tools",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=File+Commander"
+    },
+    {
+      "id": "cx-file-explorer",
+      "name": "Cx File Explorer",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "File & Device Tools",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Cx+File+Explorer"
+    },
+    {
+      "id": "amaze-file-manager",
+      "name": "Amaze File Manager",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "File & Device Tools",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Amaze+File+Manager"
+    },
+    {
+      "id": "material-files",
+      "name": "Material Files",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "File & Device Tools",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Material+Files"
+    },
+    {
+      "id": "solid-explorer",
+      "name": "Solid Explorer",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Solid+Explorer"
+    },
+    {
+      "id": "total-commander",
+      "name": "Total Commander",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Total+Commander"
+    },
+    {
+      "id": "send-files-to-tv",
+      "name": "Send Files to TV",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "File & Device Tools",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Send+Files+to+TV"
+    },
+    {
+      "id": "localsend",
+      "name": "LocalSend",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=LocalSend"
+    },
+    {
+      "id": "nearby-share-quick-share",
+      "name": "Nearby Share / Quick Share",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "File & Device Tools",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Nearby+Share+%2F+Quick+Share"
+    },
+    {
+      "id": "downloader-by-aftvnews",
+      "name": "Downloader by AFTVnews",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "News",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Downloader+by+AFTVnews"
+    },
+    {
+      "id": "tv-file-transfer",
+      "name": "TV File Transfer",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "File & Device Tools",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=TV+File+Transfer"
+    },
+    {
+      "id": "syncthing",
+      "name": "Syncthing",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "File & Device Tools",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Syncthing"
+    },
+    {
+      "id": "syncthing-fork",
+      "name": "Syncthing-Fork",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "File & Device Tools",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Syncthing-Fork"
+    },
+    {
+      "id": "primitive-ftpd",
+      "name": "Primitive FTPd",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "File & Device Tools",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Primitive+FTPd"
+    },
+    {
+      "id": "google-home",
+      "name": "Google Home",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Smart Home & Casting",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Google+Home"
+    },
+    {
+      "id": "google-tv-app-remote",
+      "name": "Google TV app remote",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Google+TV+app+remote"
+    },
+    {
+      "id": "android-tv-remote-service",
+      "name": "Android TV Remote Service",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Live TV & IPTV",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Android+TV+Remote+Service"
+    },
+    {
+      "id": "amazon-fire-tv-app",
+      "name": "Amazon Fire TV app",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Amazon+Fire+TV+app"
+    },
+    {
+      "id": "samsung-smartthings",
+      "name": "Samsung SmartThings",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Smart Home & Casting",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Samsung+SmartThings"
+    },
+    {
+      "id": "lg-thinq",
+      "name": "LG ThinQ",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Smart Home & Casting",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=LG+ThinQ"
+    },
+    {
+      "id": "roku-mobile-app",
+      "name": "Roku mobile app",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Roku+mobile+app"
+    },
+    {
+      "id": "apple-tv-remote",
+      "name": "Apple TV Remote",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Apple+TV+Remote"
+    },
+    {
+      "id": "anymote",
+      "name": "AnyMote",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=AnyMote"
+    },
+    {
+      "id": "cetusplay",
+      "name": "CetusPlay",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=CetusPlay"
+    },
+    {
+      "id": "button-mapper",
+      "name": "Button Mapper",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Utilities",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Button+Mapper"
+    },
+    {
+      "id": "tvquickactions",
+      "name": "tvQuickActions",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=tvQuickActions"
+    },
+    {
+      "id": "adb-tv",
+      "name": "ADB TV",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "File & Device Tools",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=ADB+TV"
+    },
+    {
+      "id": "aida64",
+      "name": "AIDA64",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=AIDA64"
+    },
+    {
+      "id": "device-info-hw",
+      "name": "Device Info HW",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "File & Device Tools",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Device+Info+HW"
+    },
+    {
+      "id": "analiti",
+      "name": "Analiti",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "VPN & Networking",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Analiti"
+    },
+    {
+      "id": "speedtest-by-ookla",
+      "name": "Speedtest by Ookla",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "VPN & Networking",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Speedtest+by+Ookla"
+    },
+    {
+      "id": "wifiman",
+      "name": "WiFiman",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "VPN & Networking",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=WiFiman"
+    },
+    {
+      "id": "fing",
+      "name": "Fing",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "VPN & Networking",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Fing"
+    },
+    {
+      "id": "adguard-vpn",
+      "name": "AdGuard VPN",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "VPN & Networking",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=AdGuard+VPN"
+    },
+    {
+      "id": "proton-vpn",
+      "name": "Proton VPN",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "VPN & Networking",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Proton+VPN"
+    },
+    {
+      "id": "windscribe",
+      "name": "Windscribe",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Windscribe"
+    },
+    {
+      "id": "nordvpn",
+      "name": "NordVPN",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "VPN & Networking",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=NordVPN"
+    },
+    {
+      "id": "surfshark",
+      "name": "Surfshark",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Surfshark"
+    },
+    {
+      "id": "expressvpn",
+      "name": "ExpressVPN",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "VPN & Networking",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=ExpressVPN"
+    },
+    {
+      "id": "home-assistant",
+      "name": "Home Assistant",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Smart Home & Casting",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Home+Assistant"
+    },
+    {
+      "id": "google-meet",
+      "name": "Google Meet",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Google+Meet"
+    },
+    {
+      "id": "zoom",
+      "name": "Zoom",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Zoom"
+    },
+    {
+      "id": "airscreen",
+      "name": "AirScreen",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Smart Home & Casting",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=AirScreen"
+    },
+    {
+      "id": "airpin-pro",
+      "name": "AirPin(PRO)",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Smart Home & Casting",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=AirPin%28PRO%29"
+    },
+    {
+      "id": "web-video-caster",
+      "name": "Web Video Caster",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Video & Streaming",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Web+Video+Caster"
+    },
+    {
+      "id": "bubbleupnp",
+      "name": "BubbleUPnP",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Smart Home & Casting",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=BubbleUPnP"
+    },
+    {
+      "id": "airreceiver",
+      "name": "AirReceiver",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Smart Home & Casting",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=AirReceiver"
+    },
+    {
+      "id": "miracast-screen-sharing",
+      "name": "Miracast Screen Sharing",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Smart Home & Casting",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Miracast+Screen+Sharing"
+    },
+    {
+      "id": "apowermirror",
+      "name": "ApowerMirror",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Smart Home & Casting",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=ApowerMirror"
+    },
+    {
+      "id": "letsview",
+      "name": "LetsView",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=LetsView"
+    },
+    {
+      "id": "teamviewer-quicksupport",
+      "name": "TeamViewer QuickSupport",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "File & Device Tools",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=TeamViewer+QuickSupport"
+    },
+    {
+      "id": "rustdesk",
+      "name": "RustDesk",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "File & Device Tools",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=RustDesk"
+    },
+    {
+      "id": "google-play-store",
+      "name": "Google Play Store",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Utilities",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Google+Play+Store"
+    },
+    {
+      "id": "aptoide-tv",
+      "name": "Aptoide TV",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Aptoide+TV"
+    },
+    {
+      "id": "f-droid",
+      "name": "F-Droid",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Utilities",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=F-Droid"
+    },
+    {
+      "id": "droid-ify",
+      "name": "Droid-ify",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Droid-ify"
+    },
+    {
+      "id": "obtainium",
+      "name": "Obtainium",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Obtainium"
+    },
+    {
+      "id": "aurora-store",
+      "name": "Aurora Store",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Utilities",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Aurora+Store"
+    },
+    {
+      "id": "apkupdater",
+      "name": "APKUpdater",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=APKUpdater"
+    },
+    {
+      "id": "app-manager",
+      "name": "App Manager",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "File & Device Tools",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=App+Manager"
+    },
+    {
+      "id": "sd-maid-se",
+      "name": "SD Maid SE",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=SD+Maid+SE"
+    },
+    {
+      "id": "canta",
+      "name": "Canta",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Canta"
+    },
+    {
+      "id": "activity-launcher",
+      "name": "Activity Launcher",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Launchers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Activity+Launcher"
+    },
+    {
+      "id": "background-apps-process-list",
+      "name": "Background Apps & Process List",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Background+Apps+%26+Process+List"
+    },
+    {
+      "id": "tvusage",
+      "name": "TVUsage",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Utilities",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=TVUsage"
+    },
+    {
+      "id": "stayfree",
+      "name": "StayFree",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Utilities",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=StayFree"
+    },
+    {
+      "id": "wakey",
+      "name": "Wakey",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Utilities",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Wakey"
+    },
+    {
+      "id": "rotation-control",
+      "name": "Rotation Control",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Utilities",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Rotation+Control"
+    },
+    {
+      "id": "screen-rotation-control",
+      "name": "Screen Rotation Control",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Utilities",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Screen+Rotation+Control"
+    },
+    {
+      "id": "wake-lock",
+      "name": "Wake Lock",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Utilities",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Wake+Lock"
+    },
+    {
+      "id": "caffeine",
+      "name": "Caffeine",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Utilities",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Caffeine"
+    },
+    {
+      "id": "aerial-dream",
+      "name": "Aerial Dream",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Aerial+Dream"
+    },
+    {
+      "id": "photo-gallery-and-screensaver",
+      "name": "Photo Gallery and Screensaver",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Photos & Screensavers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Photo+Gallery+and+Screensaver"
+    },
+    {
+      "id": "yowindow",
+      "name": "YoWindow",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Photos & Screensavers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=YoWindow"
+    },
+    {
+      "id": "accuweather",
+      "name": "AccuWeather",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=AccuWeather"
+    },
+    {
+      "id": "the-weather-network",
+      "name": "The Weather Network",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=The+Weather+Network"
+    },
+    {
+      "id": "weathernation",
+      "name": "WeatherNation",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=WeatherNation"
+    },
+    {
+      "id": "bbc-news",
+      "name": "BBC News",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "News",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=BBC+News"
+    },
+    {
+      "id": "cnn",
+      "name": "CNN",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "News",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=CNN"
+    },
+    {
+      "id": "al-jazeera",
+      "name": "Al Jazeera",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "News",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Al+Jazeera"
+    },
+    {
+      "id": "sky-news",
+      "name": "Sky News",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "News",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Sky+News"
+    },
+    {
+      "id": "reuters",
+      "name": "Reuters",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "News",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Reuters"
+    },
+    {
+      "id": "dw",
+      "name": "DW",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "News",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=DW"
+    },
+    {
+      "id": "ndtv",
+      "name": "NDTV",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "News",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=NDTV"
+    },
+    {
+      "id": "aaj-tak",
+      "name": "Aaj Tak",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "News",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Aaj+Tak"
+    },
+    {
+      "id": "abp-news",
+      "name": "ABP News",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "News",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=ABP+News"
+    },
+    {
+      "id": "india-today",
+      "name": "India Today",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=India+Today"
+    },
+    {
+      "id": "news18",
+      "name": "News18",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "News",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=News18"
+    },
+    {
+      "id": "republic-world",
+      "name": "Republic World",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Republic+World"
+    },
+    {
+      "id": "the-hindu",
+      "name": "The Hindu",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "News",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=The+Hindu"
+    },
+    {
+      "id": "espn",
+      "name": "ESPN",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Sports",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=ESPN"
+    },
+    {
+      "id": "dazn",
+      "name": "DAZN",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Sports",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=DAZN"
+    },
+    {
+      "id": "fifa",
+      "name": "FIFA+",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Sports",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=FIFA%2B"
+    },
+    {
+      "id": "nba",
+      "name": "NBA",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Sports",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=NBA"
+    },
+    {
+      "id": "nfl",
+      "name": "NFL",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Sports",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=NFL"
+    },
+    {
+      "id": "mlb",
+      "name": "MLB",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Sports",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=MLB"
+    },
+    {
+      "id": "wwe",
+      "name": "WWE",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Sports",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=WWE"
+    },
+    {
+      "id": "fancode",
+      "name": "FanCode",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Sports",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=FanCode"
+    },
+    {
+      "id": "jiotv",
+      "name": "JioTV",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Live TV & IPTV",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=JioTV"
+    },
+    {
+      "id": "yupptv",
+      "name": "YuppTV",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Live TV & IPTV",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=YuppTV"
+    },
+    {
+      "id": "tata-play",
+      "name": "Tata Play",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Live TV & IPTV",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Tata+Play"
+    },
+    {
+      "id": "airtel-xstream",
+      "name": "Airtel Xstream",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Video & Streaming",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Airtel+Xstream"
+    },
+    {
+      "id": "dish-tv-watcho",
+      "name": "Dish TV Watcho",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Live TV & IPTV",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Dish+TV+Watcho"
+    },
+    {
+      "id": "duolingo",
+      "name": "Duolingo",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Learning",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Duolingo"
+    },
+    {
+      "id": "ted",
+      "name": "TED",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Learning",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=TED"
+    },
+    {
+      "id": "khan-academy",
+      "name": "Khan Academy",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Learning",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Khan+Academy"
+    },
+    {
+      "id": "coursera",
+      "name": "Coursera",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Learning",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Coursera"
+    },
+    {
+      "id": "udemy",
+      "name": "Udemy",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Learning",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Udemy"
+    },
+    {
+      "id": "wikipedia",
+      "name": "Wikipedia",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Learning",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Wikipedia"
+    },
+    {
+      "id": "nasa",
+      "name": "NASA",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Learning",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=NASA"
+    },
+    {
+      "id": "national-geographic",
+      "name": "National Geographic",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Learning",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=National+Geographic"
+    },
+    {
+      "id": "ted-ed",
+      "name": "TED-Ed",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Learning",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=TED-Ed"
+    },
+    {
+      "id": "geforce-now",
+      "name": "GeForce NOW",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=GeForce+NOW"
+    },
+    {
+      "id": "nvidia-shield-games",
+      "name": "NVIDIA SHIELD Games",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Games",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=NVIDIA+SHIELD+Games"
+    },
+    {
+      "id": "steam-link",
+      "name": "Steam Link",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Steam+Link"
+    },
+    {
+      "id": "moonlight",
+      "name": "Moonlight",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Moonlight"
+    },
+    {
+      "id": "xbox",
+      "name": "Xbox",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Xbox"
+    },
+    {
+      "id": "amazon-luna",
+      "name": "Amazon Luna",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Amazon+Luna"
+    },
+    {
+      "id": "boosteroid",
+      "name": "Boosteroid",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Boosteroid"
+    },
+    {
+      "id": "antstream-arcade",
+      "name": "Antstream Arcade",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Video & Streaming",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Antstream+Arcade"
+    },
+    {
+      "id": "retroarch",
+      "name": "RetroArch",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Games",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=RetroArch"
+    },
+    {
+      "id": "lemuroid",
+      "name": "Lemuroid",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Games",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Lemuroid"
+    },
+    {
+      "id": "ppsspp",
+      "name": "PPSSPP",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Games",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=PPSSPP"
+    },
+    {
+      "id": "dolphin-emulator",
+      "name": "Dolphin Emulator",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Games",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Dolphin+Emulator"
+    },
+    {
+      "id": "mupen64plus-fz",
+      "name": "Mupen64Plus FZ",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Games",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Mupen64Plus+FZ"
+    },
+    {
+      "id": "aptoide-games",
+      "name": "Aptoide Games",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Games",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Aptoide+Games"
+    },
+    {
+      "id": "crossy-road",
+      "name": "Crossy Road",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Games",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Crossy+Road"
+    },
+    {
+      "id": "asphalt-8",
+      "name": "Asphalt 8",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Games",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Asphalt+8"
+    },
+    {
+      "id": "beach-buggy-racing",
+      "name": "Beach Buggy Racing",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Beach+Buggy+Racing"
+    },
+    {
+      "id": "badland",
+      "name": "Badland",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Games",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Badland"
+    },
+    {
+      "id": "orbia",
+      "name": "Orbia",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Games",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Orbia"
+    },
+    {
+      "id": "machinarium",
+      "name": "Machinarium",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Games",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Machinarium"
+    },
+    {
+      "id": "the-room",
+      "name": "The Room",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=The+Room"
+    },
+    {
+      "id": "stadia",
+      "name": "Stadia",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Games",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Stadia"
+    },
+    {
+      "id": "google-play-games",
+      "name": "Google Play Games",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Games",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Google+Play+Games"
+    },
+    {
+      "id": "airconsole",
+      "name": "AirConsole",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Games",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=AirConsole"
+    },
+    {
+      "id": "jackbox-games",
+      "name": "Jackbox Games",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Games",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Jackbox+Games"
+    },
+    {
+      "id": "immich",
+      "name": "Immich",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Photos & Screensavers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Immich"
+    },
+    {
+      "id": "aves-gallery",
+      "name": "Aves Gallery",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Photos & Screensavers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Aves+Gallery"
+    },
+    {
+      "id": "photoprism",
+      "name": "PhotoPrism",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Photos & Screensavers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=PhotoPrism"
+    },
+    {
+      "id": "ente-photos",
+      "name": "Ente Photos",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Photos & Screensavers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Ente+Photos"
+    },
+    {
+      "id": "google-photos",
+      "name": "Google Photos",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Photos & Screensavers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Google+Photos"
+    },
+    {
+      "id": "amazon-photos",
+      "name": "Amazon Photos",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Photos & Screensavers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Amazon+Photos"
+    },
+    {
+      "id": "unsplash",
+      "name": "Unsplash",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Photos & Screensavers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Unsplash"
+    },
+    {
+      "id": "puffin-tv-remote",
+      "name": "Puffin TV Remote",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Browsers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Puffin+TV+Remote"
+    },
+    {
+      "id": "dtvfree",
+      "name": "DTVfree",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=DTVfree"
+    },
+    {
+      "id": "dashbeam",
+      "name": "DashBeam",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=DashBeam"
+    },
+    {
+      "id": "pcapdroid",
+      "name": "PCAPdroid",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "VPN & Networking",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=PCAPdroid"
+    },
+    {
+      "id": "zerotermux",
+      "name": "ZeroTermux",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "File & Device Tools",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=ZeroTermux"
+    },
+    {
+      "id": "termux",
+      "name": "Termux",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "File & Device Tools",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Termux"
+    },
+    {
+      "id": "connectbot",
+      "name": "ConnectBot",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Entertainment",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=ConnectBot"
+    },
+    {
+      "id": "juicessh",
+      "name": "JuiceSSH",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "File & Device Tools",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=JuiceSSH"
+    },
+    {
+      "id": "vnc-viewer",
+      "name": "VNC Viewer",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "File & Device Tools",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=VNC+Viewer"
+    },
+    {
+      "id": "anydesk",
+      "name": "AnyDesk",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "File & Device Tools",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=AnyDesk"
+    },
+    {
+      "id": "openhab",
+      "name": "openHAB",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Smart Home & Casting",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=openHAB"
+    },
+    {
+      "id": "fully-kiosk-browser",
+      "name": "Fully Kiosk Browser",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Browsers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Fully+Kiosk+Browser"
+    },
+    {
+      "id": "screencloud",
+      "name": "ScreenCloud",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Business & Signage",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=ScreenCloud"
+    },
+    {
+      "id": "yodeck",
+      "name": "Yodeck",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Business & Signage",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Yodeck"
+    },
+    {
+      "id": "optisigns",
+      "name": "OptiSigns",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Business & Signage",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=OptiSigns"
+    },
+    {
+      "id": "xibo",
+      "name": "Xibo",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Business & Signage",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Xibo"
+    },
+    {
+      "id": "posterbooking",
+      "name": "PosterBooking",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Business & Signage",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=PosterBooking"
+    },
+    {
+      "id": "telemetrytv",
+      "name": "TelemetryTV",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Business & Signage",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=TelemetryTV"
+    },
+    {
+      "id": "rise-vision",
+      "name": "Rise Vision",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Business & Signage",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Rise+Vision"
+    },
+    {
+      "id": "plex-htpc",
+      "name": "Plex HTPC",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Media Players",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=Plex+HTPC"
+    },
+    {
+      "id": "leanos-launcher",
+      "name": "leanos launcher",
+      "developer": "Aptoide",
+      "description": "Open the Aptoide search result to check availability and install.",
+      "category": "Launchers",
+      "innoqHosted": false,
+      "storeSearch": true,
+      "aptoideStoreUrl": "https://en.aptoide.com/search?query=leanos+launcher"
+    }
+  ]
+}
