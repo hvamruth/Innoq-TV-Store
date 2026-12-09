@@ -24,9 +24,9 @@ settings; the app opens that settings screen when needed.
 ## Host a catalog
 
 Publish a JSON document with an `apps` array and serve it over HTTPS. In the
-store app, enter that document's URL and choose **Load store**. Each entry
-must provide the app metadata and a direct HTTPS APK URL with its SHA-256
-checksum:
+store app, enter that document's URL and choose **Load store**. An entry can
+either be an Innoq-hosted APK (with its SHA-256 checksum) or a link to an
+official Google Play or Aptoide listing:
 
 ```json
 {
@@ -49,7 +49,11 @@ checksum:
 }
 ```
 
-Generate the checksum from the exact APK you publish (for example,
+For an original-store listing, use `sourceStore` (`google_play` or `aptoide`)
+and a `storeUrl` on the corresponding official domain instead of the APK
+fields. The app opens that listing; installation and device compatibility are
+handled by the original store. Generate the checksum from the exact APK you
+publish (for example,
 `certutil -hashfile sample-player.apk SHA256` on Windows). Only include apps
 you have permission to distribute, and verify that each APK targets Android
 TV and supports the declared API range. Entries with `tvSupported` set to
@@ -71,13 +75,20 @@ process.
 
 ## Host the website
 
-The standalone web store is in [`website/`](website/). Deploy that directory
-to any static HTTPS web host. Add published apps to
-[`website/catalog.json`](website/catalog.json) (or update `catalog.json` in
-your deployed copy). The browser store automatically loads that file and
-provides app search, category filters, sorting, and direct APK downloads.
-Entries use the same schema as the Android store; the website also supports an
-optional `iconUrl` containing an HTTPS app icon URL.
+The standalone web store is in [`website/`](website/). The repository-root
+[`index.html`](index.html) redirects to it, so GitHub Pages can publish from
+the repository root. You can also deploy the `website/` directory directly
+to any static HTTPS web host. It starts with selected Google Play and Aptoide
+listings in [`website/catalog.json`](website/catalog.json); edit that file to
+change the curated listings. The browser store loads it and provides app
+search, categories, sorting, and links to the original stores. Entries can
+also use the Android store's HTTPS APK/checksum fields; the website supports
+an optional `iconUrl` containing an HTTPS app icon URL.
+
+The official stores block embedding their live search pages in other sites.
+The search buttons therefore open live results at Google Play or Aptoide, and
+the Innoq page displays the curated entries in its own catalog. A complete,
+live copy of either marketplace isn't available through this static site.
 
 On Android TV, open the deployed page in a browser to download an APK without
 installing the Innoq Store app. Open the downloaded APK on the TV to install
