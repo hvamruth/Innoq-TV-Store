@@ -20,7 +20,6 @@ import android.text.style.ForegroundColorSpan
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
-import android.view.inputmethod.EditorInfo
 import android.widget.Button
 import android.widget.EditText
 import android.widget.HorizontalScrollView
@@ -30,10 +29,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 import org.json.JSONException
 import org.json.JSONObject
-import java.io.ByteArrayOutputStream
 import java.io.IOException
-import java.net.URL
-import javax.net.ssl.HttpsURLConnection
 
 class MainActivity : Activity() {
     private val backgroundColor = Color.rgb(13, 18, 33)
@@ -42,9 +38,7 @@ class MainActivity : Activity() {
     private val hoverSurfaceColor = Color.rgb(36, 50, 81)
     private val accentColor = Color.rgb(68, 185, 232)
     private val secondaryTextColor = Color.rgb(158, 172, 194)
-    private val preferences by lazy { getSharedPreferences("innoq_store", Context.MODE_PRIVATE) }
 
-    private lateinit var catalogUrlInput: EditText
     private lateinit var searchInput: EditText
     private lateinit var categoryRow: LinearLayout
     private lateinit var appRow: LinearLayout
@@ -74,9 +68,7 @@ class MainActivity : Activity() {
         window.statusBarColor = backgroundColor
         window.navigationBarColor = backgroundColor
         buildScreen()
-        preferences.getString("catalog_url", "")?.let { catalogUrlInput.setText(it) }
         loadBundledCatalog()
-        if (catalogUrlInput.text.isNotBlank()) loadCatalog()
     }
 
     override fun onResume() {
@@ -156,7 +148,7 @@ class MainActivity : Activity() {
             setTextColor(Color.WHITE)
         })
         heroCopy.addView(label(
-            "Discover Android TV apps and open their Aptoide results.",
+            "Discover apps selected for Android TV and open their listings.",
             16,
             secondaryTextColor
         ).apply { setPadding(0, dp(12), 0, 0) })
@@ -181,7 +173,7 @@ class MainActivity : Activity() {
             setPadding(0, dp(8), 0, dp(4))
         })
         page.addView(label(
-            "Open Aptoide to check availability and install.",
+            "Browse the collection, search by name, and filter by category.",
             14,
             secondaryTextColor
         ).apply { setPadding(0, 0, 0, dp(14)) })
@@ -208,36 +200,6 @@ class MainActivity : Activity() {
             dp(50)
         ).apply { bottomMargin = dp(14) })
 
-        val urlRow = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            setPadding(0, 0, 0, dp(14))
-        }
-        catalogUrlInput = EditText(this).apply {
-            setSingleLine(true)
-            hint = "Optional HTTPS Innoq APK catalog URL"
-            textSize = 14f
-            setTextColor(Color.WHITE)
-            setHintTextColor(secondaryTextColor)
-            setPadding(dp(14), dp(9), dp(14), dp(9))
-            imeOptions = EditorInfo.IME_ACTION_GO
-            background = roundedBackground(surfaceColor, 12)
-            setOnEditorActionListener { _, actionId, _ ->
-                if (actionId == EditorInfo.IME_ACTION_GO) {
-                    loadCatalog()
-                    true
-                } else false
-            }
-        }
-        urlRow.addView(catalogUrlInput, LinearLayout.LayoutParams(0, dp(48), 1f))
-        urlRow.addView(button("Load catalog", accentColor) { loadCatalog() }.apply {
-            setOnFocusChangeListener { view, focused -> view.alpha = if (focused) 1f else 0.88f }
-        }, LinearLayout.LayoutParams(dp(138), dp(48)).apply { leftMargin = dp(10) })
-        page.addView(label("OPTIONAL INNOQ APK CATALOG", 12, secondaryTextColor, true).apply {
-            setPadding(0, 0, 0, dp(7))
-        })
-        page.addView(urlRow)
-
         page.addView(label("BROWSE CATEGORIES", 12, secondaryTextColor, true))
         categoryRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -246,7 +208,7 @@ class MainActivity : Activity() {
         page.addView(categoryRow)
 
         page.addView(label("TV apps", 22, Color.WHITE, true))
-        page.addView(label("Browse the collection and open Aptoide results.", 14, secondaryTextColor).apply {
+        page.addView(label("Choose an app to see its details and listing.", 14, secondaryTextColor).apply {
             setPadding(0, dp(3), 0, dp(12))
         })
         val appScroll = HorizontalScrollView(this).apply {
@@ -288,50 +250,6 @@ class MainActivity : Activity() {
         })
     }
 
-    private fun loadCatalog() {
-        val catalogUrl = catalogUrlInput.text.toString().trim()
-        if (!catalogUrl.startsWith("https://", ignoreCase = true)) {
-            setStatus("Enter a secure HTTPS catalog URL.")
-            return
-        }
-        preferences.edit().putString("catalog_url", catalogUrl).apply()
-        setStatus("Loading catalog…")
-        Thread {
-            try {
-                val connection = URL(catalogUrl).openConnection() as? HttpsURLConnection
-                    ?: throw IOException("The catalog must use HTTPS.")
-                connection.connectTimeout = 12_000
-                connection.readTimeout = 12_000
-                connection.instanceFollowRedirects = false
-                connection.setRequestProperty("Accept", "application/json")
-                try {
-                    if (connection.responseCode !in 200..299) {
-                        throw IOException("Catalog server returned HTTP ${connection.responseCode}.")
-                    }
-                    val json = readLimited(connection, 2 * 1024 * 1024)
-                    val loadedApps = parseCatalog(json)
-                    runOnUiThread {
-                        apps = loadedApps
-                        activeCategory = "All"
-                        visibleAppLimit = 36
-                        renderCategories()
-                        renderApps()
-                        setStatus(if (loadedApps.isEmpty()) {
-                            "No compatible TV apps are available in this catalog."
-                        } else {
-                            "${loadedApps.size} app${if (loadedApps.size == 1) "" else "s"} loaded. Aptoide handles listing availability and installation."
-                        })
-                    }
-                } finally {
-                    connection.disconnect()
-                }
-            } catch (exception: Exception) {
-                val message = exception.message ?: "Could not load the catalog."
-                runOnUiThread { setStatus("Catalog error: $message") }
-            }
-        }.start()
-    }
-
     private fun loadBundledCatalog() {
         try {
             val json = assets.open("catalog.json").bufferedReader().use { it.readText() }
@@ -339,32 +257,11 @@ class MainActivity : Activity() {
             activeCategory = "All"
             renderCategories()
             renderApps()
-            setStatus(
-                "${apps.size} app links loaded. Open Aptoide to view availability and install."
-            )
+            setStatus("${apps.size} apps loaded. Select an app to view its listing and details.")
         } catch (exception: IOException) {
             showEmptyState("Could not read the built-in app catalog: ${exception.message}")
         } catch (exception: JSONException) {
             showEmptyState("The built-in app catalog is invalid: ${exception.message}")
-        }
-    }
-
-    @Throws(IOException::class)
-    private fun readLimited(connection: HttpsURLConnection, limit: Int): String {
-        connection.connect()
-        val stream = connection.inputStream
-        stream.use { input ->
-            val output = ByteArrayOutputStream()
-            val buffer = ByteArray(8192)
-            var total = 0
-            while (true) {
-                val count = input.read(buffer)
-                if (count < 0) break
-                total += count
-                if (total > limit) throw IOException("Catalog is larger than 2 MB.")
-                output.write(buffer, 0, count)
-            }
-            return output.toString(Charsets.UTF_8.name())
         }
     }
 
@@ -464,7 +361,7 @@ class MainActivity : Activity() {
         }
         if (visibleApps.isEmpty()) {
             appRow.addView(label(
-                if (apps.isEmpty()) "Load a catalog to see available apps." else "No apps match your search.",
+                if (apps.isEmpty()) "No apps are available in the collection." else "No apps match your search.",
                 15,
                 secondaryTextColor
             ).apply { setPadding(dp(4), dp(14), 0, 0) })
