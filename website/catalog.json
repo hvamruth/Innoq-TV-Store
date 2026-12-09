@@ -1,3 +1,134 @@
 {
-  "apps": []
+  "apps": [
+    {
+      "id": "google-tv",
+      "name": "Google TV",
+      "developer": "Google Play",
+      "description": "Explore movies and shows, then check TV availability on Google Play.",
+      "category": "Entertainment",
+      "tvSupported": true,
+      "sourceStore": "google_play",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.google.android.videos"
+    },
+    {
+      "id": "youtube-android-tv",
+      "name": "YouTube for Android TV",
+      "developer": "Google Play",
+      "description": "Find videos and channels, then check TV availability on Google Play.",
+      "category": "Video",
+      "tvSupported": true,
+      "sourceStore": "google_play",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.google.android.youtube.tv"
+    },
+    {
+      "id": "plex",
+      "name": "Plex: Find Movies & TV Shows",
+      "developer": "Google Play",
+      "description": "Browse the Plex listing and check device compatibility on Google Play.",
+      "category": "Video",
+      "tvSupported": true,
+      "sourceStore": "google_play",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.plexapp.android"
+    },
+    {
+      "id": "apple-tv",
+      "name": "Apple TV: Shows, Movies & More",
+      "developer": "Google Play",
+      "description": "View the Apple TV listing and check device compatibility on Google Play.",
+      "category": "Video",
+      "tvSupported": true,
+      "sourceStore": "google_play",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.apple.atve.androidtv.appletv"
+    },
+    {
+      "id": "emby-android-tv",
+      "name": "Emby for Android TV",
+      "developer": "Google Play",
+      "description": "Browse the Emby listing and check device compatibility on Google Play.",
+      "category": "Video",
+      "tvSupported": true,
+      "sourceStore": "google_play",
+      "storeUrl": "https://play.google.com/store/apps/details?id=tv.emby.embyatv"
+    },
+    {
+      "id": "jiotv",
+      "name": "JioTV: Live TV, OTT & Catch-up",
+      "developer": "Google Play",
+      "description": "View the JioTV listing and check device compatibility on Google Play.",
+      "category": "Entertainment",
+      "tvSupported": true,
+      "sourceStore": "google_play",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.jio.jioplay.tv"
+    },
+    {
+      "id": "xstream-play",
+      "name": "Xstream Play - Android TV",
+      "developer": "Aptoide",
+      "description": "Find the Xstream Play listing and check device compatibility on Aptoide.",
+      "category": "Entertainment",
+      "tvSupported": true,
+      "sourceStore": "aptoide",
+      "storeUrl": "https://en.aptoide.com/search?query=Xstream%20Play%20-%20Android%20TV"
+    },
+    {
+      "id": "tv-apps-drawer",
+      "name": "TV Apps Drawer Free",
+      "developer": "Aptoide",
+      "description": "Find the TV Apps Drawer listing and check device compatibility on Aptoide.",
+      "category": "Utilities",
+      "tvSupported": true,
+      "sourceStore": "aptoide",
+      "storeUrl": "https://en.aptoide.com/search?query=TV%20Apps%20Drawer%20Free"
+    },
+    {
+      "id": "zing-mp3-android-tv",
+      "name": "Zing MP3 - Android TV",
+      "developer": "Aptoide",
+      "description": "Find the Zing MP3 listing and check device compatibility on Aptoide.",
+      "category": "Music",
+      "tvSupported": true,
+      "sourceStore": "aptoide",
+      "storeUrl": "https://en.aptoide.com/search?query=Zing%20MP3%20-%20Android%20TV"
+    },
+    {
+      "id": "cinema-box-android-tv",
+      "name": "Cinema Box Android TV",
+      "developer": "Aptoide",
+      "description": "Find the Cinema Box listing and check device compatibility on Aptoide.",
+      "category": "Video",
+      "tvSupported": true,
+      "sourceStore": "aptoide",
+      "storeUrl": "https://en.aptoide.com/search?query=Cinema%20Box%20Android%20TV"
+    },
+    {
+      "id": "zing-tv",
+      "name": "Zing TV - Android TV",
+      "developer": "Aptoide",
+      "description": "Find the Zing TV listing and check device compatibility on Aptoide.",
+      "category": "Entertainment",
+      "tvSupported": true,
+      "sourceStore": "aptoide",
+      "storeUrl": "https://en.aptoide.com/search?query=Zing%20TV%20-%20Android%20TV"
+    },
+    {
+      "id": "clan-rtve",
+      "name": "Clans RTVE Android TV",
+      "developer": "Aptoide",
+      "description": "Find the Clan RTVE listing and check device compatibility on Aptoide.",
+      "category": "Video",
+      "tvSupported": true,
+      "sourceStore": "aptoide",
+      "storeUrl": "https://en.aptoide.com/search?query=Clans%20RTVE%20Android%20TV"
+    },
+    {
+      "id": "orange-tv-android-tv",
+      "name": "Orange TV para Android TV",
+      "developer": "Aptoide",
+      "description": "Find the Orange TV listing and check device compatibility on Aptoide.",
+      "category": "Entertainment",
+      "tvSupported": true,
+      "sourceStore": "aptoide",
+      "storeUrl": "https://en.aptoide.com/search?query=Orange%20TV%20para%20Android%20TV"
+    }
+  ]
 }
