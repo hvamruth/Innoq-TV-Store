@@ -9,10 +9,7 @@ const state = {
 
 const elements = {
   categories: document.querySelector("#categories"),
-  catalogForm: document.querySelector("#catalog-form"),
-  catalogInput: document.querySelector("#catalog-url"),
   catalogStatus: document.querySelector("#catalog-status"),
-  catalogSubmit: document.querySelector("#catalog-form button[type='submit']"),
   count: document.querySelector("#app-count"),
   empty: document.querySelector("#empty-state"),
   grid: document.querySelector("#app-grid"),
@@ -233,13 +230,10 @@ function renderApps() {
   }
 }
 
-async function loadCatalog(requestedUrl) {
+async function loadCatalog() {
   elements.grid.setAttribute("aria-busy", "true");
-  elements.catalogSubmit.disabled = true;
-  const enteredUrl = requestedUrl.trim();
-  const catalogUrl = enteredUrl || "./catalog.json";
   try {
-    const url = new URL(catalogUrl, window.location.href);
+    const url = new URL("./catalog.json", window.location.href);
     const localHttp = url.protocol === "http:" &&
       ["localhost", "127.0.0.1", "::1"].includes(url.hostname);
     if (url.protocol !== "https:" && !localHttp) {
@@ -268,16 +262,6 @@ async function loadCatalog(requestedUrl) {
     state.category = "All";
     state.sort = "featured";
     elements.sort.value = "featured";
-    let storageWarning = "";
-    try {
-      if (enteredUrl) {
-        window.localStorage.setItem("innoq-catalog-url", enteredUrl);
-      } else {
-        window.localStorage.removeItem("innoq-catalog-url");
-      }
-    } catch {
-      storageWarning = " This browser could not save the URL.";
-    }
     renderCategories();
     renderApps();
     const apkCount = state.apps.filter((app) => app.innoqAvailable).length;
@@ -286,17 +270,15 @@ async function loadCatalog(requestedUrl) {
       ? ` ${rejectedCount} invalid or unsupported entries were skipped.`
       : "";
     elements.catalogStatus.textContent =
-      `Loaded ${state.apps.length} entries; ${aptoideCount} link to Aptoide and ${apkCount} have an Innoq APK.${skippedMessage}${storageWarning}`;
+      `Loaded ${state.apps.length} apps; ${aptoideCount} have a store listing and ${apkCount} have an Innoq APK.${skippedMessage}`;
   } catch (error) {
     elements.grid.setAttribute("aria-busy", "false");
     elements.catalogStatus.textContent = `Could not load the catalog: ${error.message}`;
     if (state.apps.length === 0) {
       elements.count.textContent = "Catalog unavailable";
-      elements.empty.textContent = "Check the catalog URL, HTTPS, and cross-origin CORS settings, then try again.";
+      elements.empty.textContent = "The app collection could not be loaded. Check your connection and try again.";
       elements.empty.hidden = false;
     }
-  } finally {
-    elements.catalogSubmit.disabled = false;
   }
 }
 
@@ -310,14 +292,4 @@ elements.sort.addEventListener("change", (event) => {
   renderApps();
 });
 
-elements.catalogForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  loadCatalog(elements.catalogInput.value);
-});
-
-try {
-  elements.catalogInput.value = window.localStorage.getItem("innoq-catalog-url") || "";
-} catch {
-  elements.catalogStatus.textContent = "Enter an HTTPS Innoq APK catalog URL to load installable apps.";
-}
-loadCatalog(elements.catalogInput.value);
+loadCatalog();
