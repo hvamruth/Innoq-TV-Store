@@ -59,3 +59,29 @@ The client uses Android's DownloadManager and package installer. It cannot
 install apps silently, bypass Android's unknown-app settings, or guarantee an
 APK will run on a particular TV; those decisions remain with Android and the
 app publisher.
+
+## Search Google Play and Aptoide
+
+The Android app and website include buttons to search Google Play and Aptoide
+using the entered search term (or "Android TV apps" when the search is empty).
+These links open the original stores. They do not import store databases or
+copy/rehost APKs. Search providers control their listings and results; check
+the app's TV compatibility and follow the original store's installation
+process.
+
+## Host the website
+
+The standalone web store is in [`website/`](website/). Deploy that directory
+to any static HTTPS web host. Add published apps to
+[`website/catalog.json`](website/catalog.json) (or update `catalog.json` in
+your deployed copy). The browser store automatically loads that file and
+provides app search, category filters, sorting, and direct APK downloads.
+Entries use the same schema as the Android store; the website also supports an
+optional `iconUrl` containing an HTTPS app icon URL.
+
+On Android TV, open the deployed page in a browser to download an APK without
+installing the Innoq Store app. Open the downloaded APK on the TV to install
+it. Android may require allowing installs from that browser or file manager,
+and still asks the device owner to approve each installation. The webpage
+cannot bypass those Android restrictions. Only distribute apps you have
+permission to publish, and serve the website, catalog, and APKs over HTTPS.
