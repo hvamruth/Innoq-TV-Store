@@ -9,28 +9,33 @@ const state = {
 
 const elements = {
   categories: document.querySelector("#categories"),
+  catalogForm: document.querySelector("#catalog-form"),
+  catalogInput: document.querySelector("#catalog-url"),
+  catalogStatus: document.querySelector("#catalog-status"),
+  catalogSubmit: document.querySelector("#catalog-form button[type='submit']"),
   count: document.querySelector("#app-count"),
   empty: document.querySelector("#empty-state"),
   grid: document.querySelector("#app-grid"),
   search: document.querySelector("#search"),
-  playSearch: document.querySelector("#play-store-search"),
-  aptoideSearch: document.querySelector("#aptoide-search"),
   sort: document.querySelector("#sort")
 };
 
-function updateStoreSearchLinks() {
-  const query = state.query || "Android TV apps";
-  const playUrl = new URL("https://play.google.com/store/search");
-  playUrl.search = new URLSearchParams({ q: query, c: "apps" }).toString();
-  const aptoideUrl = new URL("https://en.aptoide.com/search");
-  aptoideUrl.search = new URLSearchParams({ query }).toString();
-  elements.playSearch.href = playUrl.toString();
-  elements.aptoideSearch.href = aptoideUrl.toString();
-}
-
 function isHttpsUrl(value) {
   try {
-    return new URL(value, window.location.href).protocol === "https:";
+    const url = new URL(value);
+    return url.protocol === "https:" && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+}
+
+function isOfficialAptoideSearch(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" &&
+      url.hostname === "en.aptoide.com" &&
+      url.pathname === "/search" &&
+      url.searchParams.has("query");
   } catch {
     return false;
   }
@@ -38,7 +43,10 @@ function isHttpsUrl(value) {
 
 function normalizeApp(app) {
   if (!app || typeof app !== "object") return null;
-  if (app.tvSupported !== true) return null;
+  const isStoreSearch = app.storeSearch === true;
+  const isNameOnlyEntry = app.innoqHosted === false || app.storeSearch === true;
+  if ((!isNameOnlyEntry && app.tvSupported !== true) ||
+      (isNameOnlyEntry && app.tvSupported === false)) return null;
 
   const minApi = Number.isInteger(app.minApi) ? app.minApi : 21;
   const maxApi = Number.isInteger(app.maxApi) ? app.maxApi : 29;
@@ -50,32 +58,18 @@ function normalizeApp(app) {
   const apkUrl = typeof app.apkUrl === "string" ? app.apkUrl.trim() : "";
   const sha256 = typeof app.sha256 === "string" ? app.sha256.trim() : "";
   const packageName = typeof app.packageName === "string" ? app.packageName.trim() : "";
+  const aptoideStoreUrl = typeof app.aptoideStoreUrl === "string"
+    ? app.aptoideStoreUrl.trim()
+    : "";
   const hasHostedApk = apkUrl !== "" || sha256 !== "" || packageName !== "";
   if (hasHostedApk) {
+    if (app.tvSupported !== true) return null;
     if (!packageName.match(/^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$/)) return null;
     if (!isHttpsUrl(apkUrl) || !/^[a-fA-F0-9]{64}$/.test(sha256)) return null;
   }
-
-  const sourceStore = app.sourceStore;
-  const storeUrl = typeof app.storeUrl === "string" ? app.storeUrl.trim() : "";
-  let validStoreUrl = false;
-  if (storeUrl && sourceStore) {
-    try {
-      const url = new URL(storeUrl);
-      validStoreUrl = url.protocol === "https:" &&
-        ((sourceStore === "google_play" &&
-          url.hostname === "play.google.com" &&
-          url.pathname === "/store/apps/details") ||
-         (sourceStore === "aptoide" &&
-          url.hostname === "en.aptoide.com" &&
-          url.pathname === "/search"));
-    } catch {
-      return null;
-    }
-    if (!validStoreUrl) return null;
-  }
-
-  if (!hasHostedApk && !validStoreUrl) return null;
+  const hasAptoideSearch = !hasHostedApk && isNameOnlyEntry && isStoreSearch &&
+    isOfficialAptoideSearch(aptoideStoreUrl);
+  if (!hasHostedApk && !hasAptoideSearch) return null;
 
   if (app.iconUrl && !isHttpsUrl(app.iconUrl)) return null;
 
@@ -86,8 +80,8 @@ function normalizeApp(app) {
     version: typeof app.version === "string" ? app.version : "",
     apkUrl: hasHostedApk ? apkUrl : "",
     sha256: hasHostedApk ? sha256.toLowerCase() : "",
-    sourceStore: validStoreUrl ? sourceStore : "",
-    storeUrl: validStoreUrl ? storeUrl : "",
+    innoqAvailable: hasHostedApk,
+    aptoideStoreUrl: hasAptoideSearch ? aptoideStoreUrl : "",
     developer: typeof app.developer === "string" ? app.developer : "Unknown developer",
     category: typeof app.category === "string" && app.category.trim() ? app.category : "Other",
     description: typeof app.description === "string" && app.description.trim()
@@ -141,18 +135,36 @@ function makeAppIcon(app) {
 }
 
 function makeDownloadLink(app) {
-  const link = document.createElement("a");
-  link.className = "download-button";
-  const isStoreListing = app.storeUrl !== "";
-  link.textContent = isStoreListing ? `View on ${app.sourceStore === "google_play" ? "Google Play" : "Aptoide"}` : "Download APK";
-  link.href = isStoreListing ? app.storeUrl : app.apkUrl;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  link.setAttribute("aria-label", isStoreListing
-    ? `View ${app.name} on ${app.sourceStore === "google_play" ? "Google Play" : "Aptoide"}`
-    : `Download ${app.name} APK`);
-  link.title = isStoreListing ? "Opens the original app store" : `SHA-256: ${app.sha256}`;
-  return link;
+  if (app.innoqAvailable) {
+    const link = document.createElement("a");
+    link.className = "download-button";
+    link.textContent = "Download APK";
+    link.href = app.apkUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.setAttribute("aria-label", `Download ${app.name} APK from Innoq`);
+    link.title = `SHA-256: ${app.sha256}`;
+    return link;
+  }
+
+  if (app.aptoideStoreUrl) {
+    const link = document.createElement("a");
+    link.className = "download-button";
+    link.textContent = "Open Aptoide";
+    link.href = app.aptoideStoreUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.setAttribute("aria-label", `Search for ${app.name} on Aptoide`);
+    link.title = "Opens the official Aptoide search";
+    return link;
+  }
+
+  const button = document.createElement("button");
+  button.className = "download-button";
+  button.type = "button";
+  button.textContent = "No source";
+  button.disabled = true;
+  return button;
 }
 
 function makeAppCard(app) {
@@ -181,9 +193,11 @@ function makeAppCard(app) {
   footer.className = "app-card-footer";
   const version = document.createElement("span");
   version.className = "app-version";
-  version.textContent = app.storeUrl
-    ? `Open in ${app.sourceStore === "google_play" ? "Google Play" : "Aptoide"}`
-    : `Version ${app.version}`;
+  version.textContent = app.innoqAvailable
+    ? `Version ${app.version || "unknown"}`
+    : app.aptoideStoreUrl
+    ? "Search on Aptoide"
+    : "No installation source";
   footer.append(version, makeDownloadLink(app));
 
   card.append(top, description, footer);
@@ -205,7 +219,8 @@ function renderApps() {
 
   elements.grid.replaceChildren(...visibleApps.map(makeAppCard));
   elements.grid.setAttribute("aria-busy", "false");
-  elements.count.textContent = `${visibleApps.length} ${visibleApps.length === 1 ? "app" : "apps"}`;
+  const linkedCount = visibleApps.filter((app) => app.innoqAvailable || app.aptoideStoreUrl).length;
+  elements.count.textContent = `${visibleApps.length} apps · ${linkedCount} links`;
 
   if (state.apps.length === 0) {
     elements.empty.textContent = "There are no TV apps in this store yet. Check back soon.";
@@ -218,13 +233,27 @@ function renderApps() {
   }
 }
 
-async function loadCatalog() {
+async function loadCatalog(requestedUrl) {
   elements.grid.setAttribute("aria-busy", "true");
+  elements.catalogSubmit.disabled = true;
+  const enteredUrl = requestedUrl.trim();
+  const catalogUrl = enteredUrl || "./catalog.json";
   try {
-    const response = await fetch("./catalog.json", {
+    const url = new URL(catalogUrl, window.location.href);
+    const localHttp = url.protocol === "http:" &&
+      ["localhost", "127.0.0.1", "::1"].includes(url.hostname);
+    if (url.protocol !== "https:" && !localHttp) {
+      throw new Error("The Innoq catalog must use HTTPS.");
+    }
+    if (url.username || url.password) {
+      throw new Error("Catalog URLs must not contain credentials.");
+    }
+
+    elements.catalogStatus.textContent = "Loading the Innoq APK catalog…";
+    const response = await fetch(url.toString(), {
       headers: { Accept: "application/json" },
       cache: "no-cache",
-      credentials: "same-origin",
+      credentials: url.origin === window.location.origin ? "same-origin" : "omit",
       redirect: "error"
     });
     if (!response.ok) throw new Error(`Catalog server returned HTTP ${response.status}.`);
@@ -233,21 +262,46 @@ async function loadCatalog() {
       throw new Error("The catalog must contain an apps array.");
     }
 
-    state.apps = catalog.apps.map(normalizeApp).filter(Boolean);
+    const normalizedApps = catalog.apps.map(normalizeApp);
+    const rejectedCount = normalizedApps.filter((app) => app === null).length;
+    state.apps = normalizedApps.filter((app) => app !== null);
     state.category = "All";
+    state.sort = "featured";
+    elements.sort.value = "featured";
+    let storageWarning = "";
+    try {
+      if (enteredUrl) {
+        window.localStorage.setItem("innoq-catalog-url", enteredUrl);
+      } else {
+        window.localStorage.removeItem("innoq-catalog-url");
+      }
+    } catch {
+      storageWarning = " This browser could not save the URL.";
+    }
     renderCategories();
     renderApps();
+    const apkCount = state.apps.filter((app) => app.innoqAvailable).length;
+    const aptoideCount = state.apps.filter((app) => app.aptoideStoreUrl).length;
+    const skippedMessage = rejectedCount > 0
+      ? ` ${rejectedCount} invalid or unsupported entries were skipped.`
+      : "";
+    elements.catalogStatus.textContent =
+      `Loaded ${state.apps.length} entries; ${aptoideCount} link to Aptoide and ${apkCount} have an Innoq APK.${skippedMessage}${storageWarning}`;
   } catch (error) {
     elements.grid.setAttribute("aria-busy", "false");
-    elements.count.textContent = "Store unavailable";
-    elements.empty.textContent = `Could not load the app catalog: ${error.message} Check the catalog.json file and reload the page.`;
-    elements.empty.hidden = false;
+    elements.catalogStatus.textContent = `Could not load the catalog: ${error.message}`;
+    if (state.apps.length === 0) {
+      elements.count.textContent = "Catalog unavailable";
+      elements.empty.textContent = "Check the catalog URL, HTTPS, and cross-origin CORS settings, then try again.";
+      elements.empty.hidden = false;
+    }
+  } finally {
+    elements.catalogSubmit.disabled = false;
   }
 }
 
 elements.search.addEventListener("input", (event) => {
   state.query = event.target.value.trim();
-  updateStoreSearchLinks();
   renderApps();
 });
 
@@ -256,5 +310,14 @@ elements.sort.addEventListener("change", (event) => {
   renderApps();
 });
 
-updateStoreSearchLinks();
-loadCatalog();
+elements.catalogForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  loadCatalog(elements.catalogInput.value);
+});
+
+try {
+  elements.catalogInput.value = window.localStorage.getItem("innoq-catalog-url") || "";
+} catch {
+  elements.catalogStatus.textContent = "Enter an HTTPS Innoq APK catalog URL to load installable apps.";
+}
+loadCatalog(elements.catalogInput.value);
