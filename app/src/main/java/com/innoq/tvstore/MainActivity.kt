@@ -209,7 +209,7 @@ class MainActivity : Activity() {
         page.addView(selectedName)
         page.addView(selectedMeta.apply { setPadding(0, dp(6), 0, dp(8)) })
         page.addView(selectedDescription)
-        installButton = button("Install app", accentColor) { installSelectedApp() }.apply {
+        installButton = button("Open listing", accentColor) { openSelectedApp() }.apply {
             isEnabled = false
             alpha = 0.55f
         }
@@ -295,21 +295,38 @@ class MainActivity : Activity() {
             val item = entries.getJSONObject(index)
             val id = item.getString("id")
             val name = item.getString("name")
-            val packageName = item.getString("packageName")
-            val version = item.getString("version")
-            val apkUrl = item.getString("apkUrl")
-            val sha256 = item.getString("sha256").lowercase()
+            val packageName = item.optString("packageName", "")
+            val version = item.optString("version", "")
+            val apkUrl = item.optString("apkUrl", "").takeIf { it.isNotBlank() }
+            val sha256 = item.optString("sha256", "").lowercase().takeIf { it.isNotBlank() }
+            val sourceStore = item.optString("sourceStore", "").takeIf { it.isNotBlank() }
+            val storeUrl = item.optString("storeUrl", "").takeIf { it.isNotBlank() }
             val minApi = item.optInt("minApi", 21)
             val maxApi = item.optInt("maxApi", 29)
 
             if (!item.optBoolean("tvSupported", false)) continue
             if (minApi > Build.VERSION.SDK_INT || maxApi < Build.VERSION.SDK_INT) continue
-            if (!packageName.matches(Regex("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+"))) {
-                throw IOException("Invalid package name for \"$name\".")
-            }
-            if (!URL(apkUrl).protocol.equals("https", ignoreCase = true) ||
-                !sha256.matches(Regex("[a-f0-9]{64}"))) {
-                throw IOException("App \"$name\" needs an HTTPS APK URL and a SHA-256 checksum.")
+            if (storeUrl != null) {
+                val storeUri = URL(storeUrl)
+                val validStore = when (sourceStore) {
+                    "google_play" -> storeUri.host.equals("play.google.com", true) &&
+                        storeUri.path == "/store/apps/details"
+                    "aptoide" -> storeUri.host.equals("en.aptoide.com", true) &&
+                        storeUri.path == "/search"
+                    else -> false
+                }
+                if (!storeUri.protocol.equals("https", true) || !validStore) {
+                    throw IOException("App \"$name\" needs a valid official store listing URL.")
+                }
+            } else {
+                if (!packageName.matches(Regex("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+"))) {
+                    throw IOException("Invalid package name for \"$name\".")
+                }
+                if (apkUrl == null || sha256 == null ||
+                    !URL(apkUrl).protocol.equals("https", ignoreCase = true) ||
+                    !sha256.matches(Regex("[a-f0-9]{64}"))) {
+                    throw IOException("App \"$name\" needs an HTTPS APK URL and a SHA-256 checksum.")
+                }
             }
 
             result.add(
@@ -322,7 +339,9 @@ class MainActivity : Activity() {
                     category = item.optString("category", "Other"),
                     version = version,
                     apkUrl = apkUrl,
-                    sha256 = sha256
+                    sha256 = sha256,
+                    sourceStore = sourceStore,
+                    storeUrl = storeUrl
                 )
             )
         }
@@ -395,11 +414,42 @@ class MainActivity : Activity() {
     private fun selectApp(app: CatalogApp) {
         selectedApp = app
         selectedName.text = app.name
-        selectedMeta.text = "${app.developer}  ·  ${app.category}  ·  Version ${app.version}"
+        selectedMeta.text = if (app.storeUrl != null) {
+            "${app.developer}  ·  ${app.category}  ·  Listing from ${storeDisplayName(app.sourceStore)}"
+        } else {
+            "${app.developer}  ·  ${app.category}  ·  Version ${app.version}"
+        }
         selectedDescription.text = app.description
+        installButton.text = if (app.storeUrl != null) {
+            "Open ${storeDisplayName(app.sourceStore)} listing"
+        } else {
+            "Install app"
+        }
         installButton.isEnabled = true
         installButton.alpha = 1f
         setStatus("")
+    }
+
+    private fun storeDisplayName(sourceStore: String?): String =
+        when (sourceStore) {
+            "google_play" -> "Google Play"
+            "aptoide" -> "Aptoide"
+            else -> "app store"
+        }
+
+    private fun openSelectedApp() {
+        val app = selectedApp ?: return
+        val storeUrl = app.storeUrl
+        if (storeUrl == null) {
+            installSelectedApp()
+            return
+        }
+
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(storeUrl)))
+        } catch (exception: android.content.ActivityNotFoundException) {
+            setStatus("No browser or store app is available to open this listing.")
+        }
     }
 
     private fun searchOfficialStore(store: String) {
@@ -419,6 +469,12 @@ class MainActivity : Activity() {
 
     private fun installSelectedApp() {
         val app = selectedApp ?: return
+        val apkUrl = app.apkUrl
+        val sha256 = app.sha256
+        if (apkUrl == null || sha256 == null || app.packageName.isBlank()) {
+            setStatus("This app does not have an Innoq-hosted APK. Open its original store listing.")
+            return
+        }
         installButton.isEnabled = false
         setStatus("Starting secure download…")
         Thread {
@@ -428,8 +484,8 @@ class MainActivity : Activity() {
                     app.name,
                     app.packageName,
                     app.version,
-                    app.apkUrl,
-                    app.sha256
+                    apkUrl,
+                    sha256
                 )
                 runOnUiThread { setStatus("Downloading ${app.name}. Android will show download progress.") }
             } catch (exception: Exception) {
