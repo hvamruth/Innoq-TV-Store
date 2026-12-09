@@ -1,10 +1,9 @@
 # Innoq TV Store
 
 An Android TV-friendly app catalog client written in Kotlin and Java. It runs
-on Android 5.0 (API 21) through Android 10 (API 29). Its bundled list opens
-Aptoide search results; an operator can also configure an HTTPS catalog of
-authorized APKs, which the app verifies by SHA-256 before handing them to
-Android's package installer.
+on Android 5.0 (API 21) through Android 10 (API 29). Its bundled collection
+opens app listings and can include authorized APKs, which the app verifies by
+SHA-256 before handing them to Android's package installer.
 
 ## Build
 
@@ -24,12 +23,13 @@ settings; the app opens that settings screen when needed.
 
 The bundled catalog includes an official Aptoide search link for each app
 name. Selecting an app opens its Aptoide result; Aptoide controls availability,
-downloads, and installation. This does not copy or host Aptoide APKs.
+downloads, and installation. This does not copy or host Aptoide APKs. The
+Android app and website both use the bundled collection; users do not need to
+enter a catalog URL.
 
-To offer APKs you are authorized to distribute, publish a JSON document with
-an `apps` array over HTTPS. Enter its URL in the Android app or website and
-load it. Cross-origin website catalogs must allow CORS from the website's
-origin. An Innoq APK entry looks like:
+To offer APKs you are authorized to distribute, add them to the bundled JSON
+catalogs in `website/catalog.json` and `app/src/main/assets/catalog.json`.
+An Innoq APK entry looks like:
 
 ```json
 {
@@ -85,14 +85,13 @@ the repository root. You can also deploy the `website/` directory directly
 to any static HTTPS web host. It starts with the imported Aptoide links in
 [`website/catalog.json`](website/catalog.json); rerun the import script to
 update it from the text list. The browser store provides app search,
-categories, sorting, and Aptoide links. Users can enter a hosted catalog URL in the page;
-the browser remembers that URL locally. To make the APK catalog the default
-for all visitors, publish it as `website/catalog.json`. The website supports
-an optional `iconUrl` containing an HTTPS app icon URL.
+categories, sorting, and store links. Keep the two catalog files in sync when
+adding authorized APK entries. The website supports an optional `iconUrl`
+containing an HTTPS app icon URL.
 
 On Android TV, open the deployed page in a browser to browse the imported list
 without installing the Innoq Store app. Aptoide links open Aptoide search
-results; authorized Innoq APK links download from the configured catalog.
+results; authorized Innoq APK entries download from the bundled collection.
 Android requires the device owner to approve APK installations. Only
-distribute apps you have permission to publish, and serve the website, catalog,
-and APKs over HTTPS.
+distribute apps you have permission to publish, and serve the website and APKs
+over HTTPS.
