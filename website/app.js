@@ -44,21 +44,50 @@ function normalizeApp(app) {
   const maxApi = Number.isInteger(app.maxApi) ? app.maxApi : 29;
   if (minApi > 29 || maxApi < 21 || minApi > maxApi) return null;
 
-  const fields = ["id", "name", "packageName", "version", "apkUrl", "sha256"];
+  const fields = ["id", "name"];
   if (fields.some((key) => typeof app[key] !== "string" || app[key].trim() === "")) return null;
-  if (!/^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$/.test(app.packageName)) return null;
-  if (!isHttpsUrl(app.apkUrl)) return null;
-  if (!/^[a-fA-F0-9]{64}$/.test(app.sha256)) return null;
+
+  const apkUrl = typeof app.apkUrl === "string" ? app.apkUrl.trim() : "";
+  const sha256 = typeof app.sha256 === "string" ? app.sha256.trim() : "";
+  const packageName = typeof app.packageName === "string" ? app.packageName.trim() : "";
+  const hasHostedApk = apkUrl !== "" || sha256 !== "" || packageName !== "";
+  if (hasHostedApk) {
+    if (!packageName.match(/^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$/)) return null;
+    if (!isHttpsUrl(apkUrl) || !/^[a-fA-F0-9]{64}$/.test(sha256)) return null;
+  }
+
+  const sourceStore = app.sourceStore;
+  const storeUrl = typeof app.storeUrl === "string" ? app.storeUrl.trim() : "";
+  let validStoreUrl = false;
+  if (storeUrl && sourceStore) {
+    try {
+      const url = new URL(storeUrl);
+      validStoreUrl = url.protocol === "https:" &&
+        ((sourceStore === "google_play" &&
+          url.hostname === "play.google.com" &&
+          url.pathname === "/store/apps/details") ||
+         (sourceStore === "aptoide" &&
+          url.hostname === "en.aptoide.com" &&
+          url.pathname === "/search"));
+    } catch {
+      return null;
+    }
+    if (!validStoreUrl) return null;
+  }
+
+  if (!hasHostedApk && !validStoreUrl) return null;
 
   if (app.iconUrl && !isHttpsUrl(app.iconUrl)) return null;
 
   return {
     id: app.id,
     name: app.name,
-    packageName: app.packageName,
-    version: app.version,
-    apkUrl: app.apkUrl,
-    sha256: app.sha256.toLowerCase(),
+    packageName,
+    version: typeof app.version === "string" ? app.version : "",
+    apkUrl: hasHostedApk ? apkUrl : "",
+    sha256: hasHostedApk ? sha256.toLowerCase() : "",
+    sourceStore: validStoreUrl ? sourceStore : "",
+    storeUrl: validStoreUrl ? storeUrl : "",
     developer: typeof app.developer === "string" ? app.developer : "Unknown developer",
     category: typeof app.category === "string" && app.category.trim() ? app.category : "Other",
     description: typeof app.description === "string" && app.description.trim()
@@ -114,12 +143,15 @@ function makeAppIcon(app) {
 function makeDownloadLink(app) {
   const link = document.createElement("a");
   link.className = "download-button";
-  link.textContent = "Download APK";
-  link.href = app.apkUrl;
+  const isStoreListing = app.storeUrl !== "";
+  link.textContent = isStoreListing ? `View on ${app.sourceStore === "google_play" ? "Google Play" : "Aptoide"}` : "Download APK";
+  link.href = isStoreListing ? app.storeUrl : app.apkUrl;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
-  link.setAttribute("aria-label", `Download ${app.name} APK`);
-  link.title = `SHA-256: ${app.sha256}`;
+  link.setAttribute("aria-label", isStoreListing
+    ? `View ${app.name} on ${app.sourceStore === "google_play" ? "Google Play" : "Aptoide"}`
+    : `Download ${app.name} APK`);
+  link.title = isStoreListing ? "Opens the original app store" : `SHA-256: ${app.sha256}`;
   return link;
 }
 
@@ -149,7 +181,9 @@ function makeAppCard(app) {
   footer.className = "app-card-footer";
   const version = document.createElement("span");
   version.className = "app-version";
-  version.textContent = `Version ${app.version}`;
+  version.textContent = app.storeUrl
+    ? `Open in ${app.sourceStore === "google_play" ? "Google Play" : "Aptoide"}`
+    : `Version ${app.version}`;
   footer.append(version, makeDownloadLink(app));
 
   card.append(top, description, footer);
