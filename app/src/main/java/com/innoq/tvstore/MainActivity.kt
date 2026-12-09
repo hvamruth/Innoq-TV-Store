@@ -158,6 +158,27 @@ class MainActivity : Activity() {
             bottomMargin = dp(18)
         })
 
+        page.addView(label("SEARCH OFFICIAL STORES", 12, secondaryTextColor, true).apply {
+            setPadding(0, 0, 0, dp(8))
+        })
+        val sourceSearchRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+        }
+        sourceSearchRow.addView(button("Search Google Play", surfaceColor) {
+            searchOfficialStore("play")
+        }, LinearLayout.LayoutParams(dp(210), dp(46)).apply { rightMargin = dp(10) })
+        sourceSearchRow.addView(button("Search Aptoide", surfaceColor) {
+            searchOfficialStore("aptoide")
+        }, LinearLayout.LayoutParams(dp(190), dp(46)))
+        page.addView(sourceSearchRow, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT, dp(46)
+        ).apply { bottomMargin = dp(20) })
+        page.addView(label(
+            "Results open at the original store. Confirm TV compatibility before installing.",
+            12,
+            secondaryTextColor
+        ).apply { setPadding(0, 0, 0, dp(16)) })
+
         page.addView(label("BROWSE CATEGORIES", 12, secondaryTextColor, true))
         categoryRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -379,6 +400,21 @@ class MainActivity : Activity() {
         installButton.isEnabled = true
         installButton.alpha = 1f
         setStatus("")
+    }
+
+    private fun searchOfficialStore(store: String) {
+        val query = searchInput.text.toString().trim().ifBlank { "Android TV apps" }
+        val encodedQuery = Uri.encode(query)
+        val storeUrl = when (store) {
+            "play" -> "https://play.google.com/store/search?q=$encodedQuery&c=apps"
+            "aptoide" -> "https://en.aptoide.com/search?query=$encodedQuery"
+            else -> return
+        }
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(storeUrl)))
+        } catch (exception: android.content.ActivityNotFoundException) {
+            setStatus("No browser or store app is available to search this store.")
+        }
     }
 
     private fun installSelectedApp() {
