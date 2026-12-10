@@ -16,13 +16,30 @@ OUTPUTS = [
     ROOT / "app" / "src" / "main" / "assets" / "catalog.json",
 ]
 APK_APP_IDS = {
+    "com.apple.atve.androidtv.appletv": "apple-tv",
     "com.hdeva.launcher": "leanback-launcher",
+    "com.hulu.livingroomplus": "hulu",
     "com.netflix.mediaclient": "netflix",
     "org.xbmc.kodi": "kodi",
     "com.amazon.avod.thirdpartyclient": "amazon-prime-video",
+    "com.plexapp.android": "plex",
     "com.spocky.projengmenu": "projectivy-launcher",
     "com.spotify.tv.android": "spotify",
+    "org.videolan.vlc": "vlc",
     "com.google.android.youtube.tv": "youtube",
+}
+APP_ICONS = {
+    "apple-tv": "Apple.webp",
+    "hulu": "hulu.png",
+    "kodi": "kodi.png",
+    "leanback-launcher": "leanback.png",
+    "netflix": "Netflix_icon.webp",
+    "amazon-prime-video": "prime.jpg",
+    "plex": "plex.png",
+    "projectivy-launcher": "Projectivy.png",
+    "spotify": "spotify.png",
+    "vlc": "vlc.png",
+    "youtube": "youtube.webp",
 }
 
 
@@ -66,6 +83,7 @@ def read_apk_metadata(aapt, apk_path):
     min_api = re.search(r"^sdkVersion:'(\d+)'", output, re.MULTILINE)
     if not package or not label or not min_api:
         raise RuntimeError(f"Could not read package metadata from {apk_path.name}.")
+    native_code = re.search(r"^native-code:(.*)$", output, re.MULTILINE)
 
     return {
         "packageName": package.group(1),
@@ -73,6 +91,7 @@ def read_apk_metadata(aapt, apk_path):
         "version": package.group(3),
         "name": label.group(1),
         "minApi": int(min_api.group(1)),
+        "supportedAbis": re.findall(r"'([^']+)'", native_code.group(1)) if native_code else [],
     }
 
 
@@ -135,13 +154,18 @@ def make_catalog():
             "tvSupported": True,
             "minApi": metadata["minApi"],
             "maxApi": 10000,
+            "supportedAbis": metadata["supportedAbis"],
             "innoqHosted": True,
             "apkUrl": "../APK/" + quote(apk_path.name),
             "sha256": sha256_file(apk_path),
         }
         icon_path = APK_DIRECTORY / "icons" / f"{app_id}.png"
+        if not icon_path.is_file():
+            filename = APP_ICONS.get(app_id)
+            icon_path = ROOT / "icons" / filename if filename else icon_path
         if icon_path.is_file():
-            app["iconUrl"] = "../APK/icons/" + quote(icon_path.name)
+            relative_icon_path = os.path.relpath(icon_path, ROOT / "website")
+            app["iconUrl"] = quote(relative_icon_path.replace(os.sep, "/"), safe="/")
         apps.append(app)
 
     return apps
