@@ -1,15 +1,87 @@
+import hashlib
 import json
+import os
 import re
+import shutil
+import subprocess
+import sys
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.parse import quote
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "applications.txt"
+APK_DIRECTORY = ROOT / "APK"
 OUTPUTS = [
     ROOT / "website" / "catalog.json",
     ROOT / "app" / "src" / "main" / "assets" / "catalog.json",
 ]
+APK_APP_IDS = {
+    "com.hdeva.launcher": "leanback-launcher",
+    "com.netflix.mediaclient": "netflix",
+    "org.xbmc.kodi": "kodi",
+    "com.amazon.avod.thirdpartyclient": "amazon-prime-video",
+    "com.spocky.projengmenu": "projectivy-launcher",
+    "com.spotify.tv.android": "spotify",
+    "com.google.android.youtube.tv": "youtube",
+}
+
+
+def find_aapt():
+    candidates = []
+    for variable in ("ANDROID_SDK_ROOT", "ANDROID_HOME"):
+        sdk = os.environ.get(variable)
+        if sdk:
+            candidates.extend((Path(sdk) / "build-tools").glob("*/aapt*"))
+
+    local_app_data = os.environ.get("LOCALAPPDATA")
+    if local_app_data:
+        candidates.extend(
+            (Path(local_app_data) / "Android" / "Sdk" / "build-tools").glob("*/aapt.exe")
+        )
+
+    executable = shutil.which("aapt")
+    if executable:
+        candidates.append(Path(executable))
+
+    candidates = [path for path in candidates if path.is_file() and path.name.lower() in ("aapt", "aapt.exe")]
+    if not candidates:
+        raise RuntimeError("Android SDK build-tools are required to read APK metadata (aapt).")
+    return max(candidates, key=lambda path: tuple(int(part) if part.isdigit() else 0 for part in re.findall(r"\d+|\D+", str(path))))
+
+
+def read_apk_metadata(aapt, apk_path):
+    result = subprocess.run(
+        [str(aapt), "dump", "badging", str(apk_path)],
+        check=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    output = result.stdout.decode("utf-8", errors="replace")
+    package = re.search(
+        r"^package: name='([^']+)' versionCode='(\d+)' versionName='([^']*)'",
+        output,
+        re.MULTILINE,
+    )
+    label = re.search(r"^application-label:'([^']*)'", output, re.MULTILINE)
+    min_api = re.search(r"^sdkVersion:'(\d+)'", output, re.MULTILINE)
+    if not package or not label or not min_api:
+        raise RuntimeError(f"Could not read package metadata from {apk_path.name}.")
+
+    return {
+        "packageName": package.group(1),
+        "versionCode": int(package.group(2)),
+        "version": package.group(3),
+        "name": label.group(1),
+        "minApi": int(min_api.group(1)),
+    }
+
+
+def sha256_file(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def category_for(name):
@@ -39,50 +111,55 @@ def category_for(name):
 
 
 def make_catalog():
-    names = []
-    seen = set()
-    for line in SOURCE.read_text(encoding="utf-8-sig").splitlines():
-        name = line.strip()
-        key = name.casefold()
-        if name and key not in seen:
-            names.append(name)
-            seen.add(key)
+    apk_paths = sorted(APK_DIRECTORY.glob("*.apk"))
+    if not apk_paths:
+        raise RuntimeError(f"No APK files found in {APK_DIRECTORY}.")
 
-    used_ids = set()
+    aapt = find_aapt()
     apps = []
-    for name in names:
-        base_id = re.sub(r"[^a-z0-9]+", "-", name.casefold()).strip("-") or "app"
-        app_id = base_id
-        suffix = 2
-        while app_id in used_ids:
-            app_id = f"{base_id}-{suffix}"
-            suffix += 1
-        used_ids.add(app_id)
-
-        apps.append({
+    for apk_path in apk_paths:
+        metadata = read_apk_metadata(aapt, apk_path)
+        app_id = APK_APP_IDS.get(
+            metadata["packageName"],
+            re.sub(r"[^a-z0-9]+", "-", metadata["name"].casefold()).strip("-") or "app",
+        )
+        app = {
             "id": app_id,
-            "name": name,
-            "developer": "Aptoide",
-            "description": "Open the Aptoide search result to check availability and install.",
-            "category": category_for(name),
-            "innoqHosted": False,
-            "storeSearch": True,
-            "aptoideStoreUrl": (
-                "https://en.aptoide.com/search?"
-                + urlencode({"query": name})
-            ),
-        })
+            "name": metadata["name"],
+            "developer": "App publisher",
+            "description": "Install or update this Android TV app from the Innoq APK collection.",
+            "category": category_for(metadata["name"]),
+            "packageName": metadata["packageName"],
+            "version": metadata["version"],
+            "versionCode": metadata["versionCode"],
+            "tvSupported": True,
+            "minApi": metadata["minApi"],
+            "maxApi": 10000,
+            "innoqHosted": True,
+            "apkUrl": "../APK/" + quote(apk_path.name),
+            "sha256": sha256_file(apk_path),
+        }
+        icon_path = APK_DIRECTORY / "icons" / f"{app_id}.png"
+        if icon_path.is_file():
+            app["iconUrl"] = "../APK/icons/" + quote(icon_path.name)
+        apps.append(app)
+
     return apps
 
 
 def main():
-    catalog = {"apps": make_catalog()}
+    try:
+        catalog = {"apps": make_catalog()}
+    except (OSError, RuntimeError, subprocess.CalledProcessError) as error:
+        print(f"Could not build the app catalog: {error}", file=sys.stderr)
+        return 1
     content = json.dumps(catalog, ensure_ascii=False, indent=2) + "\n"
     for output in OUTPUTS:
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(content, encoding="utf-8")
-    print(f"Imported {len(catalog['apps'])} unique app names from {SOURCE.name}.")
+    print(f"Imported {len(catalog['apps'])} apps from {APK_DIRECTORY.name}.")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
