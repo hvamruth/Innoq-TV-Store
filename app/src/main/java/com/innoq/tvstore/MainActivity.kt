@@ -18,10 +18,7 @@ import android.os.Handler
 import android.os.Looper
 import android.util.LruCache
 import android.text.Editable
-import android.text.SpannableString
-import android.text.Spanned
 import android.text.TextWatcher
-import android.text.style.ForegroundColorSpan
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -45,18 +42,20 @@ class MainActivity : Activity() {
         "https://raw.githubusercontent.com/hvamruth/Innoq-TV-Store/main/website/catalog.json"
     )
     private val preferences by lazy { getSharedPreferences("innoq_store", Context.MODE_PRIVATE) }
-    private val backgroundColor = Color.rgb(13, 18, 33)
-    private val surfaceColor = Color.rgb(21, 29, 48)
-    private val raisedSurfaceColor = Color.rgb(27, 39, 64)
-    private val hoverSurfaceColor = Color.rgb(36, 50, 81)
-    private val accentColor = Color.rgb(68, 185, 232)
-    private val secondaryTextColor = Color.rgb(158, 172, 194)
+    private val backgroundColor = Color.WHITE
+    private val primaryTextColor = Color.rgb(30, 41, 59)
+    private val surfaceColor = Color.rgb(244, 247, 250)
+    private val hoverSurfaceColor = Color.rgb(225, 241, 249)
+    private val accentColor = Color.rgb(0, 118, 168)
+    private val secondaryTextColor = Color.rgb(90, 101, 116)
     private val iconCache = object : LruCache<String, Bitmap>(4 * 1024) {
         override fun sizeOf(key: String, bitmap: Bitmap): Int = bitmap.byteCount / 1024
     }
 
     private lateinit var searchInput: EditText
     private lateinit var categoryRow: LinearLayout
+    private lateinit var categoryScroll: HorizontalScrollView
+    private lateinit var appScroll: HorizontalScrollView
     private lateinit var appRow: LinearLayout
     private lateinit var selectedName: TextView
     private lateinit var selectedMeta: TextView
@@ -65,11 +64,15 @@ class MainActivity : Activity() {
     private lateinit var statusText: TextView
     private lateinit var downloadProgress: ProgressBar
     private lateinit var downloadProgressText: TextView
+    private lateinit var selectedIcon: ImageView
+    private lateinit var selectedInitial: TextView
+    private lateinit var appCountText: TextView
 
     private var apps: List<CatalogApp> = emptyList()
     private var selectedApp: CatalogApp? = null
     private var activeCategory = "All"
     private var visibleAppLimit = 36
+    private var initialAppFocusApplied = false
     private var receiverRegistered = false
     private var activeDownloadId: Long? = null
     private val handlingDownloadIds = mutableSetOf<Long>()
@@ -132,8 +135,24 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = backgroundColor
-        window.navigationBarColor = backgroundColor
+        window.statusBarColor = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            backgroundColor
+        } else {
+            primaryTextColor
+        }
+        window.navigationBarColor = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            backgroundColor
+        } else {
+            primaryTextColor
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            window.decorView.systemUiVisibility =
+                window.decorView.systemUiVisibility or View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            window.decorView.systemUiVisibility =
+                window.decorView.systemUiVisibility or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+        }
         buildScreen()
         loadBundledCatalog()
         loadCachedCatalog()
@@ -159,6 +178,16 @@ class MainActivity : Activity() {
         selectedApp?.let { selectApp(it) }
     }
 
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (!hasFocus || initialAppFocusApplied || !::appRow.isInitialized) return
+        initialAppFocusApplied = true
+        appRow.post {
+            appRow.getChildAt(0)?.requestFocus()
+            appScroll.post { appScroll.scrollTo(0, 0) }
+        }
+    }
+
     override fun onPause() {
         if (receiverRegistered) {
             unregisterReceiver(downloadReceiver)
@@ -168,97 +197,119 @@ class MainActivity : Activity() {
     }
 
     private fun buildScreen() {
+        val compactLayout = resources.configuration.screenHeightDp < 420
         val page = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(42), dp(28), dp(42), dp(24))
-            setBackgroundColor(backgroundColor)
+            setPadding(dp(30), dp(16), dp(30), dp(16))
+            background = GradientDrawable(
+                GradientDrawable.Orientation.TL_BR,
+                intArrayOf(Color.WHITE, Color.rgb(248, 250, 252), Color.rgb(238, 243, 248))
+            )
         }
-        val scroll = ScrollView(this).apply {
-            isFillViewport = true
-            addView(page)
-        }
-        setContentView(scroll)
+        setContentView(page)
 
         val brand = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
         brand.addView(ImageView(this).apply {
-            setImageResource(R.drawable.innoq_store_icon)
-            contentDescription = "Innoq TV Store"
-        }, LinearLayout.LayoutParams(dp(44), dp(44)))
-        brand.addView(label("innoq", 20, Color.WHITE, true).apply {
-            setPadding(dp(12), 0, dp(4), 0)
-        })
-        brand.addView(label("store", 20, secondaryTextColor))
+            setImageResource(R.drawable.innoq_logo)
+            scaleType = ImageView.ScaleType.FIT_START
+            contentDescription = "Innoq"
+        }, LinearLayout.LayoutParams(dp(174), dp(54)))
         page.addView(brand, LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.WRAP_CONTENT,
-            dp(48)
-        ).apply { bottomMargin = dp(22) })
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            dp(54)
+        ).apply { bottomMargin = dp(2) })
 
-        val hero = LinearLayout(this).apply {
+        val content = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
-        val heroCopy = LinearLayout(this).apply {
+        page.addView(content, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            0,
+            1f
+        ))
+
+        val detailsPanel = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-        }
-        heroCopy.addView(label("A BIG-SCREEN APP EXPERIENCE", 12, accentColor, true))
-        heroCopy.addView(label("Your TV.", 34, Color.WHITE, true).apply {
-            setPadding(0, dp(12), 0, 0)
-        })
-        val heroTitle = SpannableString("More to watch.")
-        heroTitle.setSpan(
-            ForegroundColorSpan(accentColor),
-            "More to ".length,
-            heroTitle.length,
-            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-        )
-        heroCopy.addView(TextView(this).apply {
-            text = heroTitle
-            textSize = 34f
-            typeface = Typeface.DEFAULT_BOLD
-            setTextColor(Color.WHITE)
-        })
-        heroCopy.addView(label(
-            "Discover Android TV apps, install from Innoq, and get updates.",
-            16,
-            secondaryTextColor
-        ).apply { setPadding(0, dp(12), 0, 0) })
-        hero.addView(heroCopy, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-        hero.addView(ImageView(this).apply {
-            setImageResource(R.drawable.innoq_store_icon)
-            scaleType = ImageView.ScaleType.FIT_CENTER
-            setPadding(dp(12), dp(12), dp(12), dp(12))
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(
+                dp(20),
+                dp(if (compactLayout) 10 else 16),
+                dp(20),
+                dp(if (compactLayout) 10 else 16)
+            )
             background = GradientDrawable(
                 GradientDrawable.Orientation.TL_BR,
-                intArrayOf(Color.rgb(40, 106, 141), Color.rgb(98, 83, 184))
-            ).apply { cornerRadius = dp(18).toFloat() }
-            contentDescription = null
-        }, LinearLayout.LayoutParams(dp(126), dp(126)).apply { leftMargin = dp(20) })
-        page.addView(hero, LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT
-        ).apply { bottomMargin = dp(24) })
+                intArrayOf(Color.WHITE, Color.rgb(244, 247, 250))
+            ).apply {
+                cornerRadius = dp(22).toFloat()
+                setStroke(dp(1), Color.rgb(218, 227, 237))
+            }
+        }
+        content.addView(detailsPanel, LinearLayout.LayoutParams(0,
+            ViewGroup.LayoutParams.MATCH_PARENT, 0.37f))
+        detailsPanel.addView(label("YOUR TV. YOUR NEXT FAVORITE.", 11, accentColor, true))
 
-        page.addView(label("THE INNOQ COLLECTION", 12, Color.rgb(163, 151, 255), true))
-        page.addView(label("Find your next TV app", 27, Color.WHITE, true).apply {
-            setPadding(0, dp(8), 0, dp(4))
+        val featuredIcon = FrameLayout(this).apply {
+            background = GradientDrawable(
+                GradientDrawable.Orientation.TL_BR,
+                intArrayOf(Color.rgb(42, 116, 154), Color.rgb(97, 81, 174))
+            ).apply { cornerRadius = dp(18).toFloat() }
+        }
+        selectedInitial = label("▶", 32, Color.WHITE, true).apply {
+            gravity = Gravity.CENTER
+        }
+        featuredIcon.addView(selectedInitial, FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.MATCH_PARENT
+        ))
+        selectedIcon = ImageView(this).apply {
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            contentDescription = "Selected app icon"
+            visibility = View.GONE
+            setPadding(dp(5), dp(5), dp(5), dp(5))
+        }
+        featuredIcon.addView(selectedIcon, FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.MATCH_PARENT
+        ))
+        val featuredIconSize = if (compactLayout) 54 else 72
+        detailsPanel.addView(featuredIcon, LinearLayout.LayoutParams(
+            dp(featuredIconSize), dp(featuredIconSize)
+        ).apply {
+            topMargin = dp(if (compactLayout) 6 else 12)
+            bottomMargin = dp(if (compactLayout) 6 else 10)
         })
-        page.addView(label(
-            "Browse the collection, search by name, and filter by category.",
-            14,
+        selectedName = label("Choose an app", if (compactLayout) 23 else 27, primaryTextColor, true).apply {
+            maxLines = 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
+        }
+        selectedMeta = label("", 13, accentColor)
+        selectedDescription = label(
+            "Explore a curated collection of apps made for the big screen.",
+            if (compactLayout) 12 else 14,
             secondaryTextColor
-        ).apply { setPadding(0, 0, 0, dp(14)) })
+        ).apply {
+            maxLines = if (compactLayout) 2 else 3
+            ellipsize = android.text.TextUtils.TruncateAt.END
+        }
+        detailsPanel.addView(selectedName)
+        detailsPanel.addView(selectedMeta.apply { setPadding(0, dp(4), 0, dp(6)) })
+        detailsPanel.addView(selectedDescription)
 
         searchInput = EditText(this).apply {
             setSingleLine(true)
             hint = "Search apps, categories and creators"
-            textSize = 16f
-            setTextColor(Color.WHITE)
+            textSize = 15f
+            setTextColor(primaryTextColor)
             setHintTextColor(secondaryTextColor)
-            setPadding(dp(14), dp(9), dp(14), dp(9))
-            background = roundedBackground(surfaceColor, 12)
+            setPadding(dp(16), 0, dp(16), 0)
+            background = roundedBackground(surfaceColor, 14)
+            isFocusable = true
+            isFocusableInTouchMode = true
             addTextChangedListener(object : TextWatcher {
                 override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
                 override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
@@ -268,72 +319,98 @@ class MainActivity : Activity() {
                 override fun afterTextChanged(s: Editable?) = Unit
             })
         }
-        page.addView(searchInput, LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            dp(50)
-        ).apply { bottomMargin = dp(14) })
-
-        page.addView(label("BROWSE CATEGORIES", 12, secondaryTextColor, true))
-        categoryRow = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            setPadding(0, dp(9), 0, dp(16))
+        val libraryPanel = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(24), dp(4), 0, dp(4))
         }
-        page.addView(categoryRow)
+        content.addView(libraryPanel, LinearLayout.LayoutParams(0,
+            ViewGroup.LayoutParams.MATCH_PARENT, 0.63f))
 
-        page.addView(label("TV apps", 22, Color.WHITE, true))
-        page.addView(label("Choose an app to install, update, or open it.", 14, secondaryTextColor).apply {
-            setPadding(0, dp(3), 0, dp(12))
+        val libraryHeader = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        val libraryTitle = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+        }
+        libraryTitle.addView(label("THE INNOQ COLLECTION", 11, accentColor, true))
+        libraryTitle.addView(label("Discover apps", 27, primaryTextColor, true).apply {
+            setPadding(0, dp(3), 0, 0)
         })
-        val appScroll = HorizontalScrollView(this).apply {
+        libraryHeader.addView(libraryTitle, LinearLayout.LayoutParams(0,
+            ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        appCountText = label("0 APPS", 12, accentColor, true).apply {
+            gravity = Gravity.CENTER
+            setPadding(dp(12), dp(8), dp(12), dp(8))
+            background = roundedBackground(Color.rgb(225, 241, 249), 18)
+        }
+        libraryHeader.addView(appCountText)
+        libraryPanel.addView(libraryHeader, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        ).apply { bottomMargin = dp(10) })
+
+        libraryPanel.addView(searchInput, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            dp(44)
+        ).apply { bottomMargin = dp(8) })
+
+        categoryScroll = HorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled = false
             isFocusable = false
         }
-        appRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        appScroll.addView(appRow)
-        page.addView(appScroll, LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, dp(202)
+        categoryRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(0, dp(2), 0, dp(8))
+        }
+        categoryScroll.addView(categoryRow)
+        libraryPanel.addView(categoryScroll, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            dp(45)
         ))
 
-        page.addView(label("App details", 20, Color.WHITE, true).apply {
-            setPadding(0, dp(22), 0, dp(9))
-        })
-        selectedName = label("Select an app", 25, Color.WHITE, true)
-        selectedMeta = label("", 14, secondaryTextColor)
-        selectedDescription = label("Choose a title above to see its details.", 16, secondaryTextColor)
-        page.addView(selectedName)
-        page.addView(selectedMeta.apply { setPadding(0, dp(6), 0, dp(8)) })
-        page.addView(selectedDescription)
+        appScroll = HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            isFocusable = false
+            clipToPadding = false
+        }
+        appRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        appScroll.addView(appRow)
+        libraryPanel.addView(appScroll, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            0,
+            1f
+        ))
+
         installButton = button("Install from Innoq", accentColor) { openSelectedApp() }.apply {
             isEnabled = false
             alpha = 0.55f
         }
-        page.addView(installButton, LinearLayout.LayoutParams(dp(220), dp(54)).apply {
-            topMargin = dp(14)
+        detailsPanel.addView(installButton, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            dp(if (compactLayout) 42 else 50)
+        ).apply {
+            topMargin = dp(if (compactLayout) 7 else 12)
         })
         downloadProgress = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
             max = 100
             visibility = View.GONE
         }
-        page.addView(downloadProgress, LinearLayout.LayoutParams(
+        detailsPanel.addView(downloadProgress, LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
-            dp(8)
-        ).apply { topMargin = dp(14) })
+            dp(6)
+        ).apply { topMargin = dp(10) })
         downloadProgressText = label("", 13, secondaryTextColor).apply {
             visibility = View.GONE
-            setPadding(0, dp(6), 0, 0)
+            setPadding(0, dp(5), 0, 0)
         }
-        page.addView(downloadProgressText)
+        detailsPanel.addView(downloadProgressText)
         statusText = label("", 14, secondaryTextColor).apply {
-            setPadding(0, dp(14), 0, 0)
+            maxLines = 2
+            ellipsize = android.text.TextUtils.TruncateAt.END
+            setPadding(0, dp(7), 0, 0)
         }
-        page.addView(statusText)
-        page.addView(label(
-            "Install or update apps from verified Innoq APKs. Android confirms every installation and update.",
-            12,
-            secondaryTextColor
-        ).apply {
-            setPadding(0, dp(18), 0, 0)
-        })
+        detailsPanel.addView(statusText)
     }
 
     private fun loadBundledCatalog() {
@@ -343,6 +420,7 @@ class MainActivity : Activity() {
             activeCategory = "All"
             renderCategories()
             renderApps()
+            apps.firstOrNull()?.let { selectApp(it) }
             setStatus("${apps.size} APK apps loaded from the Innoq collection.")
         } catch (exception: IOException) {
             showEmptyState("Could not read the built-in app catalog: ${exception.message}")
@@ -359,6 +437,9 @@ class MainActivity : Activity() {
             apps = cachedApps
             renderCategories()
             renderApps()
+            selectedApp?.id?.let { selectedId ->
+                cachedApps.firstOrNull { it.id == selectedId }?.let { selectApp(it) }
+            } ?: cachedApps.firstOrNull()?.let { selectApp(it) }
             setStatus("Showing saved APKs while checking for updates.")
         } catch (exception: IOException) {
             setStatus("The saved app collection is invalid: ${exception.message}")
@@ -393,9 +474,10 @@ class MainActivity : Activity() {
                     visibleAppLimit = 36
                     renderCategories()
                     renderApps()
-                    selectedApp?.id?.let { selectedId ->
-                        latestApps.firstOrNull { it.id == selectedId }?.let { selectApp(it) }
-                    }
+                    val selected = selectedApp?.id?.let { selectedId ->
+                        latestApps.firstOrNull { it.id == selectedId }
+                    } ?: latestApps.firstOrNull()
+                    selected?.let { selectApp(it) }
                     setStatus("${latestApps.size} Innoq APKs loaded. Updates checked.")
                 }
             } catch (exception: IOException) {
@@ -507,44 +589,64 @@ class MainActivity : Activity() {
                 renderCategories()
                 renderApps()
             }.apply {
-                textSize = 14f
-                setPadding(dp(14), 0, dp(14), 0)
-            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(42)).apply {
-                rightMargin = dp(8)
+                textSize = 12f
+                setPadding(dp(12), 0, dp(12), 0)
+                minHeight = dp(36)
+            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(36)).apply {
+                rightMargin = dp(7)
             })
+        }
+        categoryScroll.post {
+            val selectedIndex = categories.indexOf(activeCategory)
+            val selectedCategory = categoryRow.getChildAt(selectedIndex)
+            if (selectedCategory != null) {
+                categoryScroll.scrollTo(selectedCategory.left, 0)
+            }
         }
     }
 
     private fun renderApps() {
         if (!::appRow.isInitialized) return
+        val focusedAppId = (appRow.findFocus()?.tag as? String)
         appRow.removeAllViews()
+        val compactCards = resources.configuration.screenHeightDp < 420
+        val cardIconSize = if (compactCards) 48 else 62
+        val cardHeight = if (compactCards) 120 else 174
         val query = if (::searchInput.isInitialized) searchInput.text.toString().trim() else ""
         val visibleApps = apps.filter { app ->
             (activeCategory == "All" || app.category == activeCategory) &&
                 (query.isBlank() || "${app.name} ${app.developer} ${app.category}".contains(query, true))
         }
+        appCountText.text = "${visibleApps.size} APPS"
         if (visibleApps.isEmpty()) {
             appRow.addView(label(
                 if (apps.isEmpty()) "No apps are available in the collection." else "No apps match your search.",
                 15,
                 secondaryTextColor
             ).apply { setPadding(dp(4), dp(14), 0, 0) })
+            appScroll.post { appScroll.scrollTo(0, 0) }
             return
         }
         visibleApps.take(visibleAppLimit).forEach { app ->
             val card = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
-                gravity = Gravity.CENTER_VERTICAL
-                setPadding(dp(18), dp(14), dp(18), dp(14))
-                background = cardBackground(raisedSurfaceColor)
+                gravity = Gravity.CENTER
+                setPadding(dp(12), dp(if (compactCards) 6 else 10), dp(12), dp(if (compactCards) 6 else 10))
+                background = cardBackground(Color.WHITE)
                 isFocusable = true
                 isClickable = true
+                tag = app.id
                 contentDescription = "${app.name}, ${app.category}"
                 setOnClickListener { selectApp(app) }
                 setOnFocusChangeListener { view, focused ->
+                    view.animate().scaleX(if (focused) 1.035f else 1f)
+                        .scaleY(if (focused) 1.035f else 1f)
+                        .setDuration(120)
+                        .start()
+                    if (focused) selectApp(app)
                     view.background = cardBackground(
-                        if (focused) hoverSurfaceColor else raisedSurfaceColor,
-                        if (focused) accentColor else Color.argb(34, 165, 187, 225)
+                        if (focused) hoverSurfaceColor else Color.WHITE,
+                        if (focused) accentColor else Color.rgb(218, 227, 237)
                     )
                 }
             }
@@ -552,7 +654,7 @@ class MainActivity : Activity() {
                 background = GradientDrawable(
                     GradientDrawable.Orientation.TL_BR,
                     intArrayOf(Color.rgb(40, 106, 141), Color.rgb(98, 83, 184))
-                ).apply { cornerRadius = dp(12).toFloat() }
+                ).apply { cornerRadius = dp(16).toFloat() }
             }
             icon.addView(label(app.name.take(1).uppercase(), 27, Color.WHITE, true).apply {
                 gravity = Gravity.CENTER
@@ -579,12 +681,17 @@ class MainActivity : Activity() {
             } else {
                 app.iconUrl?.let { loadCatalogIcon(it, iconImage) }
             }
-            card.addView(icon, LinearLayout.LayoutParams(dp(56), dp(56)))
-            card.addView(label(app.name, 18, Color.WHITE, true).apply {
+            card.addView(icon, LinearLayout.LayoutParams(dp(cardIconSize), dp(cardIconSize)))
+            card.addView(label(app.name, if (compactCards) 16 else 18, primaryTextColor, true).apply {
                 maxLines = 1
-                setPadding(0, dp(12), 0, dp(3))
+                ellipsize = android.text.TextUtils.TruncateAt.END
+                gravity = Gravity.CENTER
+                setPadding(0, dp(if (compactCards) 4 else 8), 0, dp(2))
             })
-            card.addView(label(app.category, 13, secondaryTextColor))
+            card.addView(label(app.category, if (compactCards) 10 else 12, secondaryTextColor).apply {
+                gravity = Gravity.CENTER
+                maxLines = 1
+            })
             val installedVersion = installedVersionCode(app)
             val appState = when {
                 installedVersion == null -> "Available to install"
@@ -593,12 +700,16 @@ class MainActivity : Activity() {
             }
             card.addView(label(
                 appState,
-                12,
+                if (compactCards) 10 else 12,
                 if (appState == "Update available") accentColor else secondaryTextColor,
                 appState == "Update available"
-            ).apply { setPadding(0, dp(5), 0, 0) })
-            appRow.addView(card, LinearLayout.LayoutParams(dp(220), dp(184)).apply {
-                rightMargin = dp(12)
+            ).apply {
+                gravity = Gravity.CENTER
+                maxLines = 1
+                setPadding(0, dp(if (compactCards) 3 else 5), 0, 0)
+            })
+            appRow.addView(card, LinearLayout.LayoutParams(dp(156), dp(cardHeight)).apply {
+                rightMargin = dp(10)
             })
         }
         if (visibleApps.size > visibleAppLimit) {
@@ -609,11 +720,33 @@ class MainActivity : Activity() {
                 rightMargin = dp(12)
             })
         }
+        appScroll.post {
+            val focusedCard = focusedAppId?.let { id ->
+                (0 until appRow.childCount)
+                    .map { appRow.getChildAt(it) }
+                    .firstOrNull { it.tag == id }
+            }
+            if (focusedCard != null) {
+                focusedCard.requestFocus()
+            } else {
+                appScroll.scrollTo(0, 0)
+            }
+        }
     }
 
     private fun selectApp(app: CatalogApp) {
         selectedApp = app
         selectedName.text = app.name
+        selectedInitial.text = app.name.firstOrNull()?.uppercase() ?: "▶"
+        selectedIcon.tag = app.iconUrl
+        selectedIcon.visibility = View.GONE
+        val installedIcon = installedAppIcon(app)
+        if (installedIcon != null) {
+            selectedIcon.setImageDrawable(installedIcon)
+            selectedIcon.visibility = View.VISIBLE
+        } else {
+            app.iconUrl?.let { loadCatalogIcon(it, selectedIcon) }
+        }
         val installedVersion = installedVersionCode(app)
         val updateAvailable = installedVersion != null &&
             app.versionCode != null &&
@@ -863,14 +996,16 @@ class MainActivity : Activity() {
             text = title
             textSize = 15f
             isAllCaps = false
-            setTextColor(if (color == accentColor) backgroundColor else Color.WHITE)
+            setTextColor(if (color == accentColor) Color.WHITE else primaryTextColor)
             typeface = Typeface.DEFAULT_BOLD
-            background = roundedBackground(color, 12)
+            background = roundedBackground(color, 14)
             isFocusable = true
             setOnFocusChangeListener { view, focused ->
                 val focusColor = if (focused) accentColor else color
-                view.background = roundedBackground(focusColor, 12)
-                setTextColor(if (focusColor == accentColor) backgroundColor else Color.WHITE)
+                view.background = roundedBackground(focusColor, 14)
+                view.scaleX = if (focused) 1.04f else 1f
+                view.scaleY = if (focused) 1.04f else 1f
+                setTextColor(if (focusColor == accentColor) Color.WHITE else primaryTextColor)
             }
             setOnClickListener { action() }
         }
