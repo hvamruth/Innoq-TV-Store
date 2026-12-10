@@ -4,9 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0d1221">
+    <meta name="application-name" content="Innoq TV Store">
     <meta name="description" content="Browse Android TV apps and download authorized APKs from the Innoq TV Store.">
     <title>Innoq TV Store</title>
     <link rel="icon" type="image/png" href="./icon.png">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <link rel="manifest" href="./site.webmanifest">
     <link rel="stylesheet" href="./styles.css">
     <script src="./app.js" defer></script>
   </head>
@@ -28,9 +31,9 @@
         <div class="hero-copy">
           <div class="eyebrow"><span class="live-dot"></span> A BIG-SCREEN APP EXPERIENCE</div>
           <h1 id="hero-title">Your TV.<br>More to <span>watch.</span></h1>
-          <p>Discover apps selected for Android TV, with clear details and a direct link to each listing.</p>
+          <p>Explore the Innoq collection, download curated TV APKs, and keep installed apps up to date.</p>
           <a class="primary-button" href="#apps">Explore TV apps <span aria-hidden="true">↓</span></a>
-          <div class="hero-note">Browse the collection, then continue to the app's listing.</div>
+          <div class="hero-note">Verified APK downloads. Android always confirms installation.</div>
         </div>
         <div class="hero-art" aria-hidden="true">
           <div class="art-orbit orbit-one"></div>
@@ -52,7 +55,7 @@
           <div>
             <div class="eyebrow section-eyebrow">THE INNOQ COLLECTION</div>
             <h2 id="apps-heading">Find your next TV app</h2>
-            <p class="section-subtitle">Browse the Innoq collection, search by name, and filter by category.</p>
+            <p class="section-subtitle">Every app in the collection is available as a direct APK download.</p>
           </div>
           <div class="app-count" id="app-count" aria-live="polite">Loading apps…</div>
         </div>
@@ -79,22 +82,40 @@
         <p class="empty-state" id="empty-state" hidden></p>
       </section>
 
+      <dialog class="app-details" id="app-details" aria-labelledby="detail-title">
+        <form method="dialog">
+          <button class="detail-close" aria-label="Close app details">×</button>
+        </form>
+        <div class="detail-content">
+          <div class="detail-top">
+            <span class="detail-icon" id="detail-icon" aria-hidden="true"></span>
+            <div>
+              <div class="eyebrow section-eyebrow">APP DETAILS</div>
+              <h2 id="detail-title"></h2>
+              <p class="detail-meta" id="detail-meta"></p>
+            </div>
+          </div>
+          <p class="detail-description" id="detail-description"></p>
+          <div class="detail-actions" id="detail-actions"></div>
+        </div>
+      </dialog>
+
       <section class="install-section" id="installing" aria-labelledby="install-heading">
         <div class="install-copy">
           <div class="eyebrow section-eyebrow">SIMPLE, STRAIGHTFORWARD, YOURS</div>
           <h2 id="install-heading">From this page<br>to your TV.</h2>
-          <p>Choose an app from the collection and continue to its listing to check availability and installation options.</p>
+          <p>Find apps with direct APK downloads in the Innoq collection. Android handles installation and update confirmation on your TV.</p>
         </div>
         <ol class="install-steps">
           <li><span>01</span><div><strong>Find an app</strong><p>Search the collection or browse apps by category.</p></div></li>
-          <li><span>02</span><div><strong>Open its listing</strong><p>Continue to the app's listing to check availability and compatibility.</p></div></li>
-          <li><span>03</span><div><strong>Install on your TV</strong><p>Follow the installation steps provided by the app's store or publisher.</p></div></li>
+          <li><span>02</span><div><strong>Download from Innoq</strong><p>Use the APK download on apps included in the Innoq collection.</p></div></li>
+          <li><span>03</span><div><strong>Confirm installation</strong><p>Open the APK and approve the install or update in Android.</p></div></li>
         </ol>
       </section>
 
       <aside class="notice">
         <span class="notice-icon" aria-hidden="true">i</span>
-        <p>App availability and TV compatibility depend on each app and device. Installation is handled by the app's store or publisher.</p>
+        <p>Only install apps you trust. Android requires your confirmation and matching publisher signatures for app updates; compatibility depends on your TV.</p>
       </aside>
     </main>
 
