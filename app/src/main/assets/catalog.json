@@ -1,36 +1,44 @@
 {
   "apps": [
     {
-      "id": "leanback-launcher",
-      "name": "Lean Launcher",
+      "id": "apple-tv",
+      "name": "Apple TV",
       "developer": "App publisher",
       "description": "Install or update this Android TV app from the Innoq APK collection.",
-      "category": "Launchers",
-      "packageName": "com.hdeva.launcher",
-      "version": "1.1.9",
-      "versionCode": 24,
+      "category": "Entertainment",
+      "packageName": "com.apple.atve.androidtv.appletv",
+      "version": "14.1.0",
+      "versionCode": 141000,
       "tvSupported": true,
-      "minApi": 21,
+      "minApi": 26,
       "maxApi": 10000,
+      "supportedAbis": [
+        "armeabi-v7a"
+      ],
       "innoqHosted": true,
-      "apkUrl": "../APK/leanback-launcher.apk",
-      "sha256": "1f9b06da0f85f41128836f13c3f640bafc3b7b5eb27c70ededca776e71b4c8b5"
+      "apkUrl": "../APK/Apple-tv.apk",
+      "sha256": "a2215a8f1435be7acb246d2679a6fb8d280153413dca6383b755b76729cdd07c",
+      "iconUrl": "../icons/Apple.webp"
     },
     {
-      "id": "netflix",
-      "name": "Netflix",
+      "id": "hulu",
+      "name": "Hulu",
       "developer": "App publisher",
       "description": "Install or update this Android TV app from the Innoq APK collection.",
-      "category": "Video & Streaming",
-      "packageName": "com.netflix.mediaclient",
-      "version": "6.26.1 build 15 31696",
-      "versionCode": 31696,
+      "category": "Entertainment",
+      "packageName": "com.hulu.livingroomplus",
+      "version": "C59F39CFP3.10.33",
+      "versionCode": 3010033,
       "tvSupported": true,
-      "minApi": 21,
+      "minApi": 19,
       "maxApi": 10000,
+      "supportedAbis": [
+        "armeabi-v7a"
+      ],
       "innoqHosted": true,
-      "apkUrl": "../APK/netflix.apk",
-      "sha256": "244539ef2948fe466a66c0aca66912a0d083c831dd5c125317803bf40f706d07"
+      "apkUrl": "../APK/hulu.apk",
+      "sha256": "5a73e37e5186b91dd67807f603b95eb352e387002d3af80be958610f3bd506f1",
+      "iconUrl": "../icons/hulu.png"
     },
     {
       "id": "kodi",
@@ -44,9 +52,71 @@
       "tvSupported": true,
       "minApi": 24,
       "maxApi": 10000,
+      "supportedAbis": [
+        "armeabi-v7a"
+      ],
       "innoqHosted": true,
-      "apkUrl": "../APK/org.xbmc.kodi_23.0-ALPHA1-2290701_minAPI24%28armeabi-v7a%29%28nodpi%29_apkmirror.com.apk",
-      "sha256": "74682e4b11c80c32c0dc9aeb8dc461a984701cdb2efa687dbdf4aa3a883ececb"
+      "apkUrl": "../APK/kodi.apk",
+      "sha256": "74682e4b11c80c32c0dc9aeb8dc461a984701cdb2efa687dbdf4aa3a883ececb",
+      "iconUrl": "../icons/kodi.png"
+    },
+    {
+      "id": "leanback-launcher",
+      "name": "Lean Launcher",
+      "developer": "App publisher",
+      "description": "Install or update this Android TV app from the Innoq APK collection.",
+      "category": "Launchers",
+      "packageName": "com.hdeva.launcher",
+      "version": "1.1.9",
+      "versionCode": 24,
+      "tvSupported": true,
+      "minApi": 21,
+      "maxApi": 10000,
+      "supportedAbis": [],
+      "innoqHosted": true,
+      "apkUrl": "../APK/leanback-launcher.apk",
+      "sha256": "1f9b06da0f85f41128836f13c3f640bafc3b7b5eb27c70ededca776e71b4c8b5",
+      "iconUrl": "../icons/leanback.png"
+    },
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "developer": "App publisher",
+      "description": "Install or update this Android TV app from the Innoq APK collection.",
+      "category": "Video & Streaming",
+      "packageName": "com.netflix.mediaclient",
+      "version": "6.26.1 build 15 31696",
+      "versionCode": 31696,
+      "tvSupported": true,
+      "minApi": 21,
+      "maxApi": 10000,
+      "supportedAbis": [
+        "armeabi-v7a"
+      ],
+      "innoqHosted": true,
+      "apkUrl": "../APK/netflix.apk",
+      "sha256": "244539ef2948fe466a66c0aca66912a0d083c831dd5c125317803bf40f706d07",
+      "iconUrl": "../icons/Netflix_icon.webp"
+    },
+    {
+      "id": "plex",
+      "name": "Plex",
+      "developer": "App publisher",
+      "description": "Install or update this Android TV app from the Innoq APK collection.",
+      "category": "Media Players",
+      "packageName": "com.plexapp.android",
+      "version": "9.23.0.1746",
+      "versionCode": 863005984,
+      "tvSupported": true,
+      "minApi": 21,
+      "maxApi": 10000,
+      "supportedAbis": [
+        "armeabi-v7a"
+      ],
+      "innoqHosted": true,
+      "apkUrl": "../APK/plex.apk",
+      "sha256": "5df4c39fdb8f46552dfe9932351dec19637c2b73179fdc78d7bed9c88aaf7e2b",
+      "iconUrl": "../icons/plex.png"
     },
     {
       "id": "amazon-prime-video",
@@ -60,9 +130,13 @@
       "tvSupported": true,
       "minApi": 23,
       "maxApi": 10000,
+      "supportedAbis": [
+        "arm64-v8a"
+      ],
       "innoqHosted": true,
       "apkUrl": "../APK/prime.apk",
-      "sha256": "6bfdfa78f88fb3efd56fe54409e2769966ecc54e60119f0c09b6d53cd08df643"
+      "sha256": "6bfdfa78f88fb3efd56fe54409e2769966ecc54e60119f0c09b6d53cd08df643",
+      "iconUrl": "../icons/prime.jpg"
     },
     {
       "id": "projectivy-launcher",
@@ -76,9 +150,16 @@
       "tvSupported": true,
       "minApi": 22,
       "maxApi": 10000,
+      "supportedAbis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
       "innoqHosted": true,
       "apkUrl": "../APK/projectiy-launcher.apk",
-      "sha256": "5d75742cab0db5408eb4201413676ce4b7fce6f64f2319f5423a10fc0e49e770"
+      "sha256": "5d75742cab0db5408eb4201413676ce4b7fce6f64f2319f5423a10fc0e49e770",
+      "iconUrl": "../icons/Projectivy.png"
     },
     {
       "id": "spotify",
@@ -92,9 +173,36 @@
       "tvSupported": true,
       "minApi": 21,
       "maxApi": 10000,
+      "supportedAbis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
       "innoqHosted": true,
       "apkUrl": "../APK/spotify.apk",
-      "sha256": "16cee11786c215a3e6023280881a7d432a0c2a3ad281a79999bf2101c9f19e7d"
+      "sha256": "16cee11786c215a3e6023280881a7d432a0c2a3ad281a79999bf2101c9f19e7d",
+      "iconUrl": "../icons/spotify.png"
+    },
+    {
+      "id": "vlc",
+      "name": "VLC",
+      "developer": "App publisher",
+      "description": "Install or update this Android TV app from the Innoq APK collection.",
+      "category": "Media Players",
+      "packageName": "org.videolan.vlc",
+      "version": "1.7.2",
+      "versionCode": 11070204,
+      "tvSupported": true,
+      "minApi": 17,
+      "maxApi": 10000,
+      "supportedAbis": [
+        "armeabi-v7a"
+      ],
+      "innoqHosted": true,
+      "apkUrl": "../APK/vlc.apk",
+      "sha256": "733a9f93a539a74aaa366248d7cea54d59a08d9e398a1ae282e4a9bf3841c36f",
+      "iconUrl": "../icons/vlc.png"
     },
     {
       "id": "youtube",
@@ -108,9 +216,13 @@
       "tvSupported": true,
       "minApi": 21,
       "maxApi": 10000,
+      "supportedAbis": [
+        "armeabi-v7a"
+      ],
       "innoqHosted": true,
       "apkUrl": "../APK/youtube.apk",
-      "sha256": "8c7b1eb3df65b04a146942c1610a2bd6b768b04dee225e613a0a76e9fd2c899b"
+      "sha256": "8c7b1eb3df65b04a146942c1610a2bd6b768b04dee225e613a0a76e9fd2c899b",
+      "iconUrl": "../icons/youtube.webp"
     }
   ]
 }
