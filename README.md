@@ -1,9 +1,9 @@
 # Innoq TV Store
 
-An Android TV-friendly app catalog client written in Kotlin and Java. It runs
-on Android 5.0 (API 21) through Android 10 (API 29). Its bundled collection
-opens app listings and can include authorized APKs, which the app verifies by
-SHA-256 before handing them to Android's package installer.
+An Android TV app store and companion website. The store lists only APKs
+included in the repository's `APK/` directory. The Android app checks the APK
+catalog for newer versions and verifies each download's SHA-256 checksum
+before opening Android's package installer.
 
 ## Build
 
@@ -15,57 +15,35 @@ gradle assembleDebug
 ```
 
 The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. Install it
-on an Android TV device or emulator running Android 5–10. Android 8 and newer
-also require allowing Innoq TV Store to install unknown apps in system
-settings; the app opens that settings screen when needed.
+on an Android TV device or emulator running Android 5.0 or newer. Android 8
+and newer also require allowing Innoq TV Store to install unknown apps in
+system settings; the app opens that settings screen when needed.
+This build is version 1.2.0 (version code 3). Android requires a matching
+signing key to update an existing Store installation.
 
-## App links and Innoq APK catalogs
+## APK catalog
 
-The bundled catalog includes an official Aptoide search link for each app
-name. Selecting an app opens its Aptoide result; Aptoide controls availability,
-downloads, and installation. This does not copy or host Aptoide APKs. The
-Android app and website both use the bundled collection; users do not need to
-enter a catalog URL.
+The catalog is generated exclusively from APK files in [`APK/`](APK/). To add
+or update an app, place its APK there and run:
 
-To offer APKs you are authorized to distribute, add them to the bundled JSON
-catalogs in `website/catalog.json` and `app/src/main/assets/catalog.json`.
-An Innoq APK entry looks like:
-
-```json
-{
-  "apps": [
-    {
-      "id": "sample-player",
-      "name": "Sample Player",
-      "packageName": "com.example.tvplayer",
-      "developer": "Example Studio",
-      "description": "A video player designed for TV.",
-      "category": "Video",
-      "version": "1.0.0",
-      "tvSupported": true,
-      "minApi": 21,
-      "maxApi": 29,
-      "innoqHosted": true,
-      "apkUrl": "https://downloads.example.com/sample-player.apk",
-      "sha256": "REPLACE_WITH_THE_64_CHARACTER_APK_SHA256"
-    }
-  ]
-}
+```shell
+python scripts/import_applications.py
 ```
 
-Each direct APK entry must include `packageName`, `apkUrl`, `sha256`,
-`tvSupported: true`, and the Android API range it supports. `apkUrl` must be
-an HTTPS URL. Generate the checksum from the exact APK you publish (for
-example, `certutil -hashfile sample-player.apk SHA256` on Windows). Only
-include apps you have permission to distribute, and verify that each APK
-targets Android TV and supports the declared API range. Entries with
-`tvSupported` set to `false`, or API ranges that do not include the device,
-are not shown.
+The script uses Android SDK `aapt` to read package/version information and
+computes the SHA-256 checksum. It updates both `website/catalog.json` and
+`app/src/main/assets/catalog.json`. The Android app loads the bundled catalog
+immediately, checks the online catalog when it starts, and caches the latest
+successful copy. It offers **Update** when an APK's `versionCode` is newer
+than the installed app; Android then confirms the update. Updates must use the
+same signing key as the installed app and a higher `versionCode`.
 
-An Aptoide search entry uses `storeSearch: true` and an official Aptoide
-`aptoideStoreUrl`, for example
-`https://en.aptoide.com/search?query=Sample+Player`. It opens Aptoide; it does
-not make the APK an Innoq download.
+Only add APKs you have permission to redistribute. The generated catalog
+stores paths relative to the website and APK directory. Entries include the
+APK package, version, supported Android API range, HTTPS download URL, and
+SHA-256 checksum. APKs must be signed and compatible with Android TV.
+Optionally add an app icon at `APK/icons/<catalog-id>.png`; the generator will
+add it to the catalog.
 
 The client uses Android's DownloadManager and package installer. It cannot
 install apps silently, bypass Android's unknown-app settings, or guarantee an
@@ -74,24 +52,17 @@ app publisher.
 
 ## Host the website
 
-[`scripts/import_applications.py`](scripts/import_applications.py) imports the
-unique names from `applications.txt` into the website catalog and Android
-asset catalog, with one Aptoide search link per app. It generated 281 entries
-from the provided list, removing duplicate names.
-
 The standalone web store is in [`website/`](website/). The repository-root
 [`index.html`](index.html) redirects to it, so GitHub Pages can publish from
-the repository root. You can also deploy the `website/` directory directly
-to any static HTTPS web host. It starts with the imported Aptoide links in
-[`website/catalog.json`](website/catalog.json); rerun the import script to
-update it from the text list. The browser store provides app search,
-categories, sorting, and store links. Keep the two catalog files in sync when
-adding authorized APK entries. The website supports an optional `iconUrl`
-containing an HTTPS app icon URL.
+the repository root. Deploy the repository root, or configure the static host
+to preserve both the `/website/` and `/APK/` paths. Rerun the catalog script
+after adding or replacing APKs. The website provides search, categories,
+sorting, APK details, and direct APK downloads. The Innoq Store icon is also
+available as an installable web-app icon.
 
-On Android TV, open the deployed page in a browser to browse the imported list
-without installing the Innoq Store app. Aptoide links open Aptoide search
-results; authorized Innoq APK entries download from the bundled collection.
-Android requires the device owner to approve APK installations. Only
-distribute apps you have permission to publish, and serve the website and APKs
-over HTTPS.
+On Android TV, open the deployed page in a browser to browse the collection
+without installing the Innoq Store app. Website APK links download an APK;
+the Android app can launch installation and check for catalog updates.
+GitHub Pages is the Android app's online catalog source. Android requires the
+device owner to approve installations. Only distribute apps you have
+permission to publish, and serve the website and APKs over HTTPS.
