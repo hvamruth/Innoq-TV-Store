@@ -40,10 +40,13 @@ same signing key as the installed app and a higher `versionCode`.
 
 Only add APKs you have permission to redistribute. The generated catalog
 stores paths relative to the website and APK directory. Entries include the
-APK package, version, supported Android API range, HTTPS download URL, and
-SHA-256 checksum. APKs must be signed and compatible with Android TV.
-Optionally add an app icon at `APK/icons/<catalog-id>.png`; the generator will
-add it to the catalog.
+APK package, version, supported Android API range and native ABIs, HTTPS
+download URL, and SHA-256 checksum. APKs must be signed and compatible with
+Android TV.
+App icons can be placed in the repository's `icons/` directory using the
+filenames mapped in `scripts/import_applications.py`, or in
+`APK/icons/<catalog-id>.png`. The generator adds the matching icon URL to both
+catalogs.
 
 The client uses Android's DownloadManager and package installer. It cannot
 install apps silently, bypass Android's unknown-app settings, or guarantee an
