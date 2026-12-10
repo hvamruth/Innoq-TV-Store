@@ -142,6 +142,32 @@ public final class ApkDownloads {
         }
     }
 
+    public static Progress getProgress(Context context, long id) throws IOException {
+        DownloadManager manager = (DownloadManager) context.getSystemService(Context.DOWNLOAD_SERVICE);
+        if (manager == null) {
+            throw new IllegalStateException("Android's download service is unavailable.");
+        }
+
+        DownloadManager.Query query = new DownloadManager.Query().setFilterById(id);
+        try (Cursor cursor = manager.query(query)) {
+            if (cursor == null || !cursor.moveToFirst()) {
+                return null;
+            }
+
+            int status = cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS));
+            long downloadedBytes = cursor.getLong(
+                    cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR)
+            );
+            long totalBytes = cursor.getLong(
+                    cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES)
+            );
+            boolean active = status == DownloadManager.STATUS_PENDING ||
+                    status == DownloadManager.STATUS_RUNNING ||
+                    status == DownloadManager.STATUS_PAUSED;
+            return new Progress(active, downloadedBytes, totalBytes);
+        }
+    }
+
     public static void savePendingInstall(Context context, Uri uri) {
         preferences(context).edit().putString(PENDING_INSTALL, uri.toString()).apply();
     }
@@ -207,6 +233,18 @@ public final class ApkDownloads {
 
         private static Result failure(String error) {
             return new Result(false, null, error);
+        }
+    }
+
+    public static final class Progress {
+        public final boolean active;
+        public final long downloadedBytes;
+        public final long totalBytes;
+
+        private Progress(boolean active, long downloadedBytes, long totalBytes) {
+            this.active = active;
+            this.downloadedBytes = downloadedBytes;
+            this.totalBytes = totalBytes;
         }
     }
 }
