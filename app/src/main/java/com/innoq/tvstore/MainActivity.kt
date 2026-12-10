@@ -6,12 +6,15 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.util.LruCache
 import android.text.Editable
 import android.text.SpannableString
 import android.text.Spanned
@@ -22,6 +25,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
+import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -30,14 +34,23 @@ import android.widget.TextView
 import org.json.JSONException
 import org.json.JSONObject
 import java.io.IOException
+import java.net.URL
+import javax.net.ssl.HttpsURLConnection
 
 class MainActivity : Activity() {
+    private val catalogUrl = URL(
+        "https://raw.githubusercontent.com/hvamruth/Innoq-TV-Store/main/website/catalog.json"
+    )
+    private val preferences by lazy { getSharedPreferences("innoq_store", Context.MODE_PRIVATE) }
     private val backgroundColor = Color.rgb(13, 18, 33)
     private val surfaceColor = Color.rgb(21, 29, 48)
     private val raisedSurfaceColor = Color.rgb(27, 39, 64)
     private val hoverSurfaceColor = Color.rgb(36, 50, 81)
     private val accentColor = Color.rgb(68, 185, 232)
     private val secondaryTextColor = Color.rgb(158, 172, 194)
+    private val iconCache = object : LruCache<String, Bitmap>(4 * 1024) {
+        override fun sizeOf(key: String, bitmap: Bitmap): Int = bitmap.byteCount / 1024
+    }
 
     private lateinit var searchInput: EditText
     private lateinit var categoryRow: LinearLayout
@@ -69,6 +82,8 @@ class MainActivity : Activity() {
         window.navigationBarColor = backgroundColor
         buildScreen()
         loadBundledCatalog()
+        loadCachedCatalog()
+        refreshCatalog()
     }
 
     override fun onResume() {
@@ -84,6 +99,8 @@ class MainActivity : Activity() {
         } else {
             ApkDownloads.getTrackedDownloads(this).forEach { handleDownload(it) }
         }
+        renderApps()
+        selectedApp?.let { selectApp(it) }
     }
 
     override fun onPause() {
@@ -148,7 +165,7 @@ class MainActivity : Activity() {
             setTextColor(Color.WHITE)
         })
         heroCopy.addView(label(
-            "Discover apps selected for Android TV and open their listings.",
+            "Discover Android TV apps, install from Innoq, and get updates.",
             16,
             secondaryTextColor
         ).apply { setPadding(0, dp(12), 0, 0) })
@@ -208,7 +225,7 @@ class MainActivity : Activity() {
         page.addView(categoryRow)
 
         page.addView(label("TV apps", 22, Color.WHITE, true))
-        page.addView(label("Choose an app to see its details and listing.", 14, secondaryTextColor).apply {
+        page.addView(label("Choose an app to install, update, or open it.", 14, secondaryTextColor).apply {
             setPadding(0, dp(3), 0, dp(12))
         })
         val appScroll = HorizontalScrollView(this).apply {
@@ -230,7 +247,7 @@ class MainActivity : Activity() {
         page.addView(selectedName)
         page.addView(selectedMeta.apply { setPadding(0, dp(6), 0, dp(8)) })
         page.addView(selectedDescription)
-        installButton = button("Open Aptoide", accentColor) { openSelectedApp() }.apply {
+        installButton = button("Install from Innoq", accentColor) { openSelectedApp() }.apply {
             isEnabled = false
             alpha = 0.55f
         }
@@ -242,7 +259,7 @@ class MainActivity : Activity() {
         }
         page.addView(statusText)
         page.addView(label(
-            "Aptoide handles its listings. Innoq APKs are SHA-256 verified before Android installation.",
+            "Install or update apps from verified Innoq APKs. Android confirms every installation and update.",
             12,
             secondaryTextColor
         ).apply {
@@ -257,11 +274,90 @@ class MainActivity : Activity() {
             activeCategory = "All"
             renderCategories()
             renderApps()
-            setStatus("${apps.size} apps loaded. Select an app to view its listing and details.")
+            setStatus("${apps.size} APK apps loaded from the Innoq collection.")
         } catch (exception: IOException) {
             showEmptyState("Could not read the built-in app catalog: ${exception.message}")
         } catch (exception: JSONException) {
             showEmptyState("The built-in app catalog is invalid: ${exception.message}")
+        }
+    }
+
+    private fun loadCachedCatalog() {
+        val json = preferences.getString("catalog_json", null) ?: return
+        try {
+            val cachedApps = parseCatalog(json)
+            if (cachedApps.isEmpty()) return
+            apps = cachedApps
+            renderCategories()
+            renderApps()
+            setStatus("Showing saved APKs while checking for updates.")
+        } catch (exception: IOException) {
+            setStatus("The saved app collection is invalid: ${exception.message}")
+        } catch (exception: JSONException) {
+            setStatus("The saved app collection is invalid: ${exception.message}")
+        }
+    }
+
+    private fun refreshCatalog() {
+        Thread {
+            var connection: HttpsURLConnection? = null
+            try {
+                connection = catalogUrl.openConnection() as? HttpsURLConnection
+                    ?: throw IOException("The app catalog must use HTTPS.")
+                connection.connectTimeout = 12_000
+                connection.readTimeout = 12_000
+                connection.instanceFollowRedirects = false
+                connection.setRequestProperty("Accept", "application/json")
+                if (connection.responseCode !in 200..299) {
+                    throw IOException("The catalog server returned HTTP ${connection.responseCode}.")
+                }
+
+                val json = readLimited(connection, 2 * 1024 * 1024)
+                val latestApps = parseCatalog(json)
+                if (latestApps.isEmpty()) {
+                    throw IOException("The online catalog contains no compatible apps.")
+                }
+                preferences.edit().putString("catalog_json", json).apply()
+                runOnUiThread {
+                    apps = latestApps
+                    activeCategory = "All"
+                    visibleAppLimit = 36
+                    renderCategories()
+                    renderApps()
+                    selectedApp?.id?.let { selectedId ->
+                        latestApps.firstOrNull { it.id == selectedId }?.let { selectApp(it) }
+                    }
+                    setStatus("${latestApps.size} Innoq APKs loaded. Updates checked.")
+                }
+            } catch (exception: IOException) {
+                runOnUiThread {
+                    setStatus("Could not check for app updates: ${exception.message}")
+                }
+            } catch (exception: JSONException) {
+                runOnUiThread {
+                    setStatus("The online app catalog is invalid: ${exception.message}")
+                }
+            } finally {
+                connection?.disconnect()
+            }
+        }.start()
+    }
+
+    @Throws(IOException::class)
+    private fun readLimited(connection: HttpsURLConnection, limit: Int): String {
+        connection.connect()
+        connection.inputStream.use { input ->
+            val output = java.io.ByteArrayOutputStream()
+            val buffer = ByteArray(8192)
+            var total = 0
+            while (true) {
+                val count = input.read(buffer)
+                if (count < 0) break
+                total += count
+                if (total > limit) throw IOException("The app catalog is larger than 2 MB.")
+                output.write(buffer, 0, count)
+            }
+            return output.toString(Charsets.UTF_8.name())
         }
     }
 
@@ -275,30 +371,34 @@ class MainActivity : Activity() {
             val name = item.getString("name")
             val packageName = item.optString("packageName", "")
             val version = item.optString("version", "")
-            val apkUrl = item.optString("apkUrl", "").takeIf { it.isNotBlank() }
+            val rawApkUrl = item.optString("apkUrl", "").takeIf { it.isNotBlank() }
+            val apkUrl = rawApkUrl?.let { URL(catalogUrl, it).toExternalForm() }
             val sha256 = item.optString("sha256", "").lowercase().takeIf { it.isNotBlank() }
-            val aptoideStoreUrl = item.optString("aptoideStoreUrl", "").takeIf { it.isNotBlank() }
-            val storeSearch = item.optBoolean("storeSearch", false)
-            val isNameOnlyEntry =
-                !item.optBoolean("innoqHosted", !storeSearch) || storeSearch
-            val hasApkData = packageName.isNotBlank() || apkUrl != null || sha256 != null
+            val iconUrl = item.optString("iconUrl", "").takeIf { it.isNotBlank() }
+                ?.let { URL(catalogUrl, it).toExternalForm() }
+            if (rawApkUrl == null || !item.optBoolean("innoqHosted", false)) continue
             val minApi = item.optInt("minApi", 21)
-            val maxApi = item.optInt("maxApi", 29)
+            val maxApi = item.optInt("maxApi", Int.MAX_VALUE)
+            val versionCode = item.optLong("versionCode", -1L).takeIf { it > 0L }
 
-            if (!hasApkData && !isNameOnlyEntry) continue
-            if (!item.optBoolean("tvSupported", !hasApkData)) continue
+            if (!item.optBoolean("tvSupported", false)) continue
             if (minApi > Build.VERSION.SDK_INT || maxApi < Build.VERSION.SDK_INT) continue
-            if (hasApkData) {
-                if (!packageName.matches(Regex("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+"))) {
-                    throw IOException("Invalid package name for \"$name\".")
-                }
-                if (apkUrl == null || sha256 == null ||
-                    !URL(apkUrl).protocol.equals("https", ignoreCase = true) ||
-                    !sha256.matches(Regex("[a-f0-9]{64}"))) {
-                    throw IOException("App \"$name\" needs an HTTPS APK URL and a SHA-256 checksum.")
-                }
-            } else if (!isOfficialAptoideSearch(aptoideStoreUrl)) {
-                throw IOException("App \"$name\" needs a valid Aptoide search URL.")
+            if (!packageName.matches(Regex("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+"))) {
+                throw IOException("Invalid package name for \"$name\".")
+            }
+            if (apkUrl == null || sha256 == null ||
+                !URL(apkUrl).protocol.equals("https", ignoreCase = true) ||
+                URL(apkUrl).host.isNullOrBlank() ||
+                URL(apkUrl).userInfo != null ||
+                !sha256.matches(Regex("[a-f0-9]{64}"))) {
+                throw IOException("App \"$name\" needs an HTTPS APK URL and a SHA-256 checksum.")
+            }
+            if (versionCode == null) {
+                throw IOException("App \"$name\" needs a valid versionCode for update checks.")
+            }
+            if (iconUrl != null && (!URL(iconUrl).protocol.equals("https", true) ||
+                    URL(iconUrl).host.isNullOrBlank() || URL(iconUrl).userInfo != null)) {
+                throw IOException("App \"$name\" needs an HTTPS icon URL.")
             }
 
             result.add(
@@ -310,26 +410,14 @@ class MainActivity : Activity() {
                     description = item.optString("description", "No description provided."),
                     category = item.optString("category", "Other"),
                     version = version,
+                    versionCode = versionCode,
                     apkUrl = apkUrl,
                     sha256 = sha256,
-                    aptoideStoreUrl = if (hasApkData) null else aptoideStoreUrl
+                    iconUrl = iconUrl
                 )
             )
         }
         return result
-    }
-
-    private fun isOfficialAptoideSearch(url: String?): Boolean {
-        if (url == null) return false
-        return try {
-            val uri = URL(url)
-            uri.protocol.equals("https", true) &&
-                uri.host.equals("en.aptoide.com", true) &&
-                uri.path == "/search" &&
-                uri.query?.contains("query=") == true
-        } catch (_: IOException) {
-            false
-        }
     }
 
     private fun renderCategories() {
@@ -384,18 +472,55 @@ class MainActivity : Activity() {
                     )
                 }
             }
-            card.addView(label(app.name.take(1).uppercase(), 27, Color.WHITE, true).apply {
-                gravity = Gravity.CENTER
+            val icon = FrameLayout(this).apply {
                 background = GradientDrawable(
                     GradientDrawable.Orientation.TL_BR,
                     intArrayOf(Color.rgb(40, 106, 141), Color.rgb(98, 83, 184))
                 ).apply { cornerRadius = dp(12).toFloat() }
-            }, LinearLayout.LayoutParams(dp(52), dp(52)))
+            }
+            icon.addView(label(app.name.take(1).uppercase(), 27, Color.WHITE, true).apply {
+                gravity = Gravity.CENTER
+            }, FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            ))
+            val iconImage = ImageView(this).apply {
+                scaleType = ImageView.ScaleType.CENTER_CROP
+                contentDescription = "${app.name} icon"
+                visibility = View.GONE
+                tag = app.iconUrl
+            }
+            icon.addView(iconImage, FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            ))
+            val installedIcon = installedAppIcon(app)
+            if (installedIcon != null) {
+                iconImage.apply {
+                    setImageDrawable(installedIcon)
+                    visibility = View.VISIBLE
+                }
+            } else {
+                app.iconUrl?.let { loadCatalogIcon(it, iconImage) }
+            }
+            card.addView(icon, LinearLayout.LayoutParams(dp(56), dp(56)))
             card.addView(label(app.name, 18, Color.WHITE, true).apply {
                 maxLines = 1
                 setPadding(0, dp(12), 0, dp(3))
             })
             card.addView(label(app.category, 13, secondaryTextColor))
+            val installedVersion = installedVersionCode(app)
+            val appState = when {
+                installedVersion == null -> "Available to install"
+                app.versionCode != null && app.versionCode > installedVersion -> "Update available"
+                else -> "Installed · up to date"
+            }
+            card.addView(label(
+                appState,
+                12,
+                if (appState == "Update available") accentColor else secondaryTextColor,
+                appState == "Update available"
+            ).apply { setPadding(0, dp(5), 0, 0) })
             appRow.addView(card, LinearLayout.LayoutParams(dp(220), dp(184)).apply {
                 rightMargin = dp(12)
             })
@@ -413,47 +538,118 @@ class MainActivity : Activity() {
     private fun selectApp(app: CatalogApp) {
         selectedApp = app
         selectedName.text = app.name
+        val installedVersion = installedVersionCode(app)
+        val updateAvailable = installedVersion != null &&
+            app.versionCode != null &&
+            app.versionCode > installedVersion
         selectedMeta.text = when {
+            updateAvailable ->
+                "${app.developer}  ·  ${app.category}  ·  Update ${app.version} available"
+            installedVersion != null ->
+                "${app.developer}  ·  ${app.category}  ·  Installed and up to date"
             app.apkUrl != null ->
                 "${app.developer}  ·  ${app.category}  ·  Version ${app.version}"
-            app.aptoideStoreUrl != null ->
-                "${app.category}  ·  Open the Aptoide result to check availability"
-            else -> "${app.category}  ·  No installation source available"
+            else -> "${app.category}  ·  APK unavailable"
         }
         selectedDescription.text = app.description
         installButton.text = when {
-            app.apkUrl != null -> "Download and install"
-            app.aptoideStoreUrl != null -> "Open Aptoide"
-            else -> "Not available"
+            app.apkUrl != null && updateAvailable -> "Update"
+            app.apkUrl != null && installedVersion == null -> "Install"
+            app.apkUrl != null -> "Open app"
+            else -> "APK unavailable"
         }
-        installButton.isEnabled = app.apkUrl != null && app.sha256 != null || app.aptoideStoreUrl != null
+        installButton.isEnabled = app.apkUrl != null && app.sha256 != null
         installButton.alpha = if (installButton.isEnabled) 1f else 0.55f
-        setStatus(if (app.aptoideStoreUrl != null) {
-            "Aptoide will show available options for this app."
-        } else if (installButton.isEnabled) {
+        setStatus(if (installButton.isEnabled) {
             ""
         } else {
-            "This app has no available installation source."
+            "This app has no verified APK in the Innoq collection."
         })
     }
 
     private fun openSelectedApp() {
         val app = selectedApp ?: return
+        val installedVersion = installedVersionCode(app)
+        val updateAvailable = installedVersion != null &&
+            app.versionCode != null &&
+            app.versionCode > installedVersion
+        if (installedVersion != null && !updateAvailable) {
+            val launchIntent = packageManager.getLaunchIntentForPackage(app.packageName)
+            if (launchIntent == null) {
+                setStatus("The installed app does not provide a launch action.")
+                return
+            }
+            try {
+                startActivity(launchIntent)
+            } catch (exception: android.content.ActivityNotFoundException) {
+                setStatus("Could not open the installed app: ${exception.message}")
+            }
+            return
+        }
         if (app.apkUrl != null && app.sha256 != null) {
             installSelectedApp()
             return
         }
-        val aptoideStoreUrl = app.aptoideStoreUrl
-        if (aptoideStoreUrl == null) {
-            setStatus("This app has no available installation source.")
+        setStatus("This app has no verified APK in the Innoq collection.")
+    }
+
+    private fun installedVersionCode(app: CatalogApp): Long? {
+        if (app.packageName.isBlank()) return null
+        return try {
+            val packageInfo = packageManager.getPackageInfo(app.packageName, 0)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                packageInfo.longVersionCode
+            } else {
+                @Suppress("DEPRECATION")
+                packageInfo.versionCode.toLong()
+            }
+        } catch (_: android.content.pm.PackageManager.NameNotFoundException) {
+            null
+        }
+    }
+
+    private fun installedAppIcon(app: CatalogApp): android.graphics.drawable.Drawable? {
+        if (app.packageName.isBlank()) return null
+        return try {
+            packageManager.getApplicationIcon(app.packageName)
+        } catch (_: android.content.pm.PackageManager.NameNotFoundException) {
+            null
+        }
+    }
+
+    private fun loadCatalogIcon(url: String, target: ImageView) {
+        iconCache.get(url)?.let { bitmap ->
+            target.setImageBitmap(bitmap)
+            target.visibility = View.VISIBLE
             return
         }
-        try {
-            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(aptoideStoreUrl)))
-            setStatus("Opened Aptoide. Follow its installation steps.")
-        } catch (exception: android.content.ActivityNotFoundException) {
-            setStatus("No browser or Aptoide app is available to open this result.")
-        }
+
+        Thread {
+            var connection: HttpsURLConnection? = null
+            try {
+                connection = URL(url).openConnection() as? HttpsURLConnection
+                    ?: throw IOException("App icons must use HTTPS.")
+                connection.connectTimeout = 5_000
+                connection.readTimeout = 5_000
+                connection.instanceFollowRedirects = false
+                if (connection.responseCode !in 200..299) {
+                    throw IOException("Icon server returned HTTP ${connection.responseCode}.")
+                }
+                val bitmap = connection.inputStream.use { BitmapFactory.decodeStream(it) }
+                    ?: throw IOException("The app icon could not be decoded.")
+                iconCache.put(url, bitmap)
+                runOnUiThread {
+                    if (target.tag == url) {
+                        target.setImageBitmap(bitmap)
+                        target.visibility = View.VISIBLE
+                    }
+                }
+            } catch (exception: IOException) {
+                android.util.Log.w("InnoqTvStore", "Could not load an app icon.", exception)
+            } finally {
+                connection?.disconnect()
+            }
+        }.start()
     }
 
     private fun installSelectedApp() {
@@ -461,19 +657,22 @@ class MainActivity : Activity() {
         val apkUrl = app.apkUrl
         val sha256 = app.sha256
         if (apkUrl == null || sha256 == null || app.packageName.isBlank()) {
-            setStatus("This app does not have a verified Innoq APK. Open its Aptoide result instead.")
+            setStatus("This app does not have a verified APK in the Innoq collection.")
             return
         }
         installButton.isEnabled = false
         setStatus("Starting secure download…")
         Thread {
             try {
+                val downloadUri = Uri.parse(apkUrl).buildUpon()
+                    .appendQueryParameter("versionCode", app.versionCode.toString())
+                    .build()
                 val id = ApkDownloads.enqueue(
                     this,
                     app.name,
                     app.packageName,
                     app.version,
-                    apkUrl,
+                    downloadUri.toString(),
                     sha256
                 )
                 runOnUiThread { setStatus("Downloading ${app.name}. Android will show download progress.") }
