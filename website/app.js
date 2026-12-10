@@ -11,80 +11,73 @@ const elements = {
   categories: document.querySelector("#categories"),
   catalogStatus: document.querySelector("#catalog-status"),
   count: document.querySelector("#app-count"),
+  detailDialog: document.querySelector("#app-details"),
+  detailIcon: document.querySelector("#detail-icon"),
+  detailTitle: document.querySelector("#detail-title"),
+  detailMeta: document.querySelector("#detail-meta"),
+  detailDescription: document.querySelector("#detail-description"),
+  detailActions: document.querySelector("#detail-actions"),
   empty: document.querySelector("#empty-state"),
   grid: document.querySelector("#app-grid"),
   search: document.querySelector("#search"),
   sort: document.querySelector("#sort")
 };
 
-function isHttpsUrl(value) {
+function resolveStoreUrl(value, baseUrl) {
   try {
-    const url = new URL(value);
-    return url.protocol === "https:" && !url.username && !url.password;
+    const url = new URL(value, baseUrl);
+    const localHttp = url.protocol === "http:" &&
+      url.origin === baseUrl.origin &&
+      ["localhost", "127.0.0.1", "::1"].includes(url.hostname);
+    if ((!localHttp && url.protocol !== "https:") || url.username || url.password) return "";
+    return url.toString();
   } catch {
-    return false;
+    return "";
   }
 }
 
-function isOfficialAptoideSearch(value) {
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" &&
-      url.hostname === "en.aptoide.com" &&
-      url.pathname === "/search" &&
-      url.searchParams.has("query");
-  } catch {
-    return false;
-  }
-}
-
-function normalizeApp(app) {
+function normalizeApp(app, catalogUrl) {
   if (!app || typeof app !== "object") return null;
-  const isStoreSearch = app.storeSearch === true;
-  const isNameOnlyEntry = app.innoqHosted === false || app.storeSearch === true;
-  if ((!isNameOnlyEntry && app.tvSupported !== true) ||
-      (isNameOnlyEntry && app.tvSupported === false)) return null;
+  if (app.innoqHosted !== true || app.tvSupported !== true) return null;
 
   const minApi = Number.isInteger(app.minApi) ? app.minApi : 21;
-  const maxApi = Number.isInteger(app.maxApi) ? app.maxApi : 29;
-  if (minApi > 29 || maxApi < 21 || minApi > maxApi) return null;
+  const maxApi = Number.isInteger(app.maxApi) ? app.maxApi : Number.MAX_SAFE_INTEGER;
+  if (minApi < 1 || maxApi < 21 || minApi > maxApi) return null;
 
   const fields = ["id", "name"];
   if (fields.some((key) => typeof app[key] !== "string" || app[key].trim() === "")) return null;
 
-  const apkUrl = typeof app.apkUrl === "string" ? app.apkUrl.trim() : "";
+  const rawApkUrl = typeof app.apkUrl === "string" ? app.apkUrl.trim() : "";
+  const apkUrl = rawApkUrl ? resolveStoreUrl(rawApkUrl, catalogUrl) : "";
   const sha256 = typeof app.sha256 === "string" ? app.sha256.trim() : "";
   const packageName = typeof app.packageName === "string" ? app.packageName.trim() : "";
-  const aptoideStoreUrl = typeof app.aptoideStoreUrl === "string"
-    ? app.aptoideStoreUrl.trim()
-    : "";
-  const hasHostedApk = apkUrl !== "" || sha256 !== "" || packageName !== "";
-  if (hasHostedApk) {
-    if (app.tvSupported !== true) return null;
-    if (!packageName.match(/^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$/)) return null;
-    if (!isHttpsUrl(apkUrl) || !/^[a-fA-F0-9]{64}$/.test(sha256)) return null;
-  }
-  const hasAptoideSearch = !hasHostedApk && isNameOnlyEntry && isStoreSearch &&
-    isOfficialAptoideSearch(aptoideStoreUrl);
-  if (!hasHostedApk && !hasAptoideSearch) return null;
+  const versionCode = Number.isSafeInteger(app.versionCode) ? app.versionCode : null;
+  if (!rawApkUrl ||
+      !packageName.match(/^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$/) ||
+      !apkUrl ||
+      !/^[a-fA-F0-9]{64}$/.test(sha256) ||
+      versionCode === null ||
+      versionCode < 1) return null;
 
-  if (app.iconUrl && !isHttpsUrl(app.iconUrl)) return null;
+  const iconUrl = typeof app.iconUrl === "string" && app.iconUrl.trim()
+    ? resolveStoreUrl(app.iconUrl.trim(), catalogUrl)
+    : "";
+  if (app.iconUrl && !iconUrl) return null;
 
   return {
     id: app.id,
     name: app.name,
     packageName,
     version: typeof app.version === "string" ? app.version : "",
-    apkUrl: hasHostedApk ? apkUrl : "",
-    sha256: hasHostedApk ? sha256.toLowerCase() : "",
-    innoqAvailable: hasHostedApk,
-    aptoideStoreUrl: hasAptoideSearch ? aptoideStoreUrl : "",
+    versionCode,
+    apkUrl,
+    sha256: sha256.toLowerCase(),
     developer: typeof app.developer === "string" ? app.developer : "Unknown developer",
     category: typeof app.category === "string" && app.category.trim() ? app.category : "Other",
     description: typeof app.description === "string" && app.description.trim()
       ? app.description
       : "Discover this app for your Android TV.",
-    iconUrl: typeof app.iconUrl === "string" ? app.iconUrl : ""
+    iconUrl
   };
 }
 
@@ -132,41 +125,32 @@ function makeAppIcon(app) {
 }
 
 function makeDownloadLink(app) {
-  if (app.innoqAvailable) {
-    const link = document.createElement("a");
-    link.className = "download-button";
-    link.textContent = "Download APK";
-    link.href = app.apkUrl;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.setAttribute("aria-label", `Download ${app.name} APK from Innoq`);
-    link.title = `SHA-256: ${app.sha256}`;
-    return link;
-  }
-
-  if (app.aptoideStoreUrl) {
-    const link = document.createElement("a");
-    link.className = "download-button";
-    link.textContent = "Open Aptoide";
-    link.href = app.aptoideStoreUrl;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.setAttribute("aria-label", `Search for ${app.name} on Aptoide`);
-    link.title = "Opens the official Aptoide search";
-    return link;
-  }
-
-  const button = document.createElement("button");
-  button.className = "download-button";
-  button.type = "button";
-  button.textContent = "No source";
-  button.disabled = true;
-  return button;
+  const downloadUrl = new URL(app.apkUrl);
+  downloadUrl.searchParams.set("versionCode", app.versionCode);
+  const link = document.createElement("a");
+  link.className = "download-button";
+  link.textContent = "Download APK";
+  link.href = downloadUrl.toString();
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.setAttribute("aria-label", `Download ${app.name} APK from Innoq`);
+  link.title = `SHA-256: ${app.sha256}`;
+  link.addEventListener("click", (event) => event.stopPropagation());
+  return link;
 }
 
 function makeAppCard(app) {
   const card = document.createElement("article");
-  card.className = "app-card";
+  card.className = "app-card app-card-hosted";
+  card.tabIndex = 0;
+  card.setAttribute("aria-label", `${app.name}, ${app.category}`);
+  card.addEventListener("click", () => showAppDetails(app));
+  card.addEventListener("keydown", (event) => {
+    if (event.target === card && (event.key === "Enter" || event.key === " ")) {
+      event.preventDefault();
+      showAppDetails(app);
+    }
+  });
 
   const top = document.createElement("div");
   top.className = "app-card-top";
@@ -190,11 +174,7 @@ function makeAppCard(app) {
   footer.className = "app-card-footer";
   const version = document.createElement("span");
   version.className = "app-version";
-  version.textContent = app.innoqAvailable
-    ? `Version ${app.version || "unknown"}`
-    : app.aptoideStoreUrl
-    ? "Search on Aptoide"
-    : "No installation source";
+  version.textContent = `Innoq APK · v${app.version || "unknown"}`;
   footer.append(version, makeDownloadLink(app));
 
   card.append(top, description, footer);
@@ -213,14 +193,12 @@ function renderApps() {
   if (state.sort === "category") {
     visibleApps.sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
   }
-
   elements.grid.replaceChildren(...visibleApps.map(makeAppCard));
   elements.grid.setAttribute("aria-busy", "false");
-  const linkedCount = visibleApps.filter((app) => app.innoqAvailable || app.aptoideStoreUrl).length;
-  elements.count.textContent = `${visibleApps.length} apps · ${linkedCount} links`;
+  elements.count.textContent = `${visibleApps.length} APK apps`;
 
   if (state.apps.length === 0) {
-    elements.empty.textContent = "There are no TV apps in this store yet. Check back soon.";
+    elements.empty.textContent = "There are no APKs in the Innoq collection yet.";
     elements.empty.hidden = false;
   } else if (visibleApps.length === 0) {
     elements.empty.textContent = "No apps match your search. Try another name or category.";
@@ -229,6 +207,25 @@ function renderApps() {
     elements.empty.hidden = true;
   }
 }
+
+function showAppDetails(app) {
+  elements.detailTitle.textContent = app.name;
+  elements.detailMeta.textContent = `${app.developer} · ${app.category}${app.version ? ` · Version ${app.version}` : ""}`;
+  elements.detailDescription.textContent = app.description;
+  elements.detailIcon.replaceChildren(makeAppIcon(app));
+  elements.detailActions.replaceChildren();
+
+  const download = makeDownloadLink(app);
+  download.classList.add("detail-primary");
+  elements.detailActions.append(download);
+  if (typeof elements.detailDialog.showModal === "function") {
+    elements.detailDialog.showModal();
+  }
+}
+
+elements.detailDialog.addEventListener("click", (event) => {
+  if (event.target === elements.detailDialog) elements.detailDialog.close();
+});
 
 async function loadCatalog() {
   elements.grid.setAttribute("aria-busy", "true");
@@ -256,7 +253,7 @@ async function loadCatalog() {
       throw new Error("The catalog must contain an apps array.");
     }
 
-    const normalizedApps = catalog.apps.map(normalizeApp);
+    const normalizedApps = catalog.apps.map((app) => normalizeApp(app, url));
     const rejectedCount = normalizedApps.filter((app) => app === null).length;
     state.apps = normalizedApps.filter((app) => app !== null);
     state.category = "All";
@@ -264,13 +261,11 @@ async function loadCatalog() {
     elements.sort.value = "featured";
     renderCategories();
     renderApps();
-    const apkCount = state.apps.filter((app) => app.innoqAvailable).length;
-    const aptoideCount = state.apps.filter((app) => app.aptoideStoreUrl).length;
     const skippedMessage = rejectedCount > 0
       ? ` ${rejectedCount} invalid or unsupported entries were skipped.`
       : "";
     elements.catalogStatus.textContent =
-      `Loaded ${state.apps.length} apps; ${aptoideCount} have a store listing and ${apkCount} have an Innoq APK.${skippedMessage}`;
+      `Loaded ${state.apps.length} apps from the Innoq APK directory.${skippedMessage}`;
   } catch (error) {
     elements.grid.setAttribute("aria-busy", "false");
     elements.catalogStatus.textContent = `Could not load the catalog: ${error.message}`;
