@@ -127,10 +127,12 @@ h2 { margin: 11px 0 7px; font-size: clamp(27px, 3vw, 34px); font-weight: 710; le
 .sort-select { padding: 8px 28px 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font-size: 11px; }
 
 .app-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.app-card { display: flex; min-width: 0; min-height: 176px; flex-direction: column; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: linear-gradient(150deg, rgba(27,39,64,.93), rgba(20,28,47,.94)); transition: transform .18s, border-color .18s, background .18s; }
+.app-card { display: flex; min-width: 0; min-height: 190px; flex-direction: column; padding: 17px; border: 1px solid var(--border); border-radius: 15px; background: linear-gradient(150deg, rgba(27,39,64,.93), rgba(20,28,47,.94)); transition: transform .18s, border-color .18s, background .18s, box-shadow .18s; }
 .app-card:hover, .app-card:focus-within { transform: translateY(-3px); border-color: rgba(68, 185, 232, .39); background: var(--surface-hover); }
+.app-card-hosted { border-color: rgba(68, 185, 232, .24); background: linear-gradient(150deg, rgba(29,48,74,.98), rgba(20,30,50,.97)); }
+.app-card-hosted:hover, .app-card-hosted:focus-within { box-shadow: 0 12px 32px rgba(0,0,0,.24); }
 .app-card-top { display: flex; min-width: 0; align-items: center; gap: 12px; }
-.app-icon { display: grid; width: 48px; height: 48px; flex: 0 0 48px; overflow: hidden; place-items: center; border: 1px solid rgba(255,255,255,.08); border-radius: 12px; background: linear-gradient(140deg, #286a8d, #6253b8); color: white; font-size: 19px; font-weight: 750; }
+.app-icon { display: grid; width: 54px; height: 54px; flex: 0 0 54px; overflow: hidden; place-items: center; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; background: linear-gradient(140deg, #286a8d, #6253b8); color: white; font-size: 21px; font-weight: 750; }
 .app-icon img { width: 100%; height: 100%; object-fit: cover; }
 .app-heading { min-width: 0; }
 .app-heading h3 { overflow: hidden; margin: 0 0 4px; font-size: 14px; font-weight: 680; text-overflow: ellipsis; white-space: nowrap; }
@@ -138,12 +140,31 @@ h2 { margin: 11px 0 7px; font-size: clamp(27px, 3vw, 34px); font-weight: 710; le
 .app-description { display: -webkit-box; min-height: 37px; overflow: hidden; margin: 13px 0 14px; color: #a2aec2; font-size: 11px; line-height: 1.65; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .app-card-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 7px; margin-top: auto; }
 .app-version { min-width: 90px; flex: 1 1 90px; overflow: hidden; color: #8593a9; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
-.download-button { min-height: 33px; padding: 0 9px; border: 0; border-radius: 7px; background: rgba(68,185,232,.16); color: #7edcf4; cursor: pointer; font-size: 10px; font-weight: 700; transition: background .16s, color .16s; }
+.download-button { display: inline-flex; min-height: 36px; align-items: center; justify-content: center; padding: 0 12px; border: 0; border-radius: 8px; background: rgba(68,185,232,.16); color: #7edcf4; cursor: pointer; font-size: 11px; font-weight: 700; transition: background .16s, color .16s; }
 .download-button:disabled { cursor: not-allowed; opacity: .55; }
 .download-button:not(:disabled):hover { background: var(--accent); color: #071622; }
 
 .empty-state { padding: 34px 18px; border: 1px dashed var(--border); border-radius: 12px; color: var(--muted); font-size: 13px; line-height: 1.6; text-align: center; }
 .empty-state[hidden] { display: none; }
+
+.app-card { cursor: pointer; }
+.app-card:focus-visible { outline: 3px solid #78daf9; outline-offset: 3px; }
+.app-card .download-button { position: relative; z-index: 1; }
+.app-details { width: min(540px, calc(100% - 32px)); max-height: min(680px, calc(100% - 32px)); overflow: auto; padding: 0; border: 1px solid rgba(165,187,225,.2); border-radius: 20px; background: #141d30; color: var(--text); box-shadow: 0 28px 100px rgba(0,0,0,.58); }
+.app-details::backdrop { background: rgba(4,8,17,.76); backdrop-filter: blur(7px); }
+.app-details > form { position: sticky; z-index: 1; top: 0; display: flex; justify-content: flex-end; height: 0; }
+.detail-close { display: grid; width: 42px; height: 42px; margin: 14px; place-items: center; border: 1px solid var(--border); border-radius: 50%; background: rgba(13,18,33,.82); color: white; cursor: pointer; font-size: 25px; }
+.detail-content { padding: 38px; }
+.detail-top { display: flex; align-items: center; gap: 20px; padding: 10px 0 23px; }
+.detail-icon .app-icon { width: 82px; height: 82px; border-radius: 20px; }
+.detail-icon .app-icon img { border-radius: inherit; }
+.detail-top h2 { margin: 8px 0 5px; font-size: 27px; }
+.detail-meta { margin: 0; color: var(--muted); font-size: 12px; }
+.detail-description { padding: 18px 0; border-top: 1px solid var(--border); color: #c3ccda; font-size: 14px; line-height: 1.8; }
+.detail-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.detail-actions .download-button { min-height: 44px; padding-inline: 18px; font-size: 12px; }
+.detail-primary { background: var(--accent); color: #071622; }
+.detail-secondary { border: 1px solid var(--border); background: transparent; }
 
 .install-section { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; padding: 45px; border: 1px solid var(--border); border-radius: 16px; background: linear-gradient(120deg, #17253a, #161d32 75%); }
 .install-copy h2 { margin: 14px 0; font-size: 37px; line-height: 1.12; }
@@ -201,6 +222,10 @@ h2 { margin: 11px 0 7px; font-size: clamp(27px, 3vw, 34px); font-weight: 710; le
   .sort-label { margin-left: auto; }
   .app-grid { grid-template-columns: 1fr; gap: 10px; }
   .app-card { min-height: 163px; padding: 14px; }
+  .detail-content { padding: 28px 22px; }
+  .detail-top { align-items: flex-start; gap: 14px; }
+  .detail-icon .app-icon { width: 64px; height: 64px; }
+  .detail-top h2 { font-size: 22px; }
   .install-section { grid-template-columns: 1fr; gap: 25px; padding: 25px 20px; }
   .install-copy h2 { font-size: 32px; }
   .notice { margin-bottom: 38px; padding: 14px; }
