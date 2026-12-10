@@ -14,6 +14,8 @@ import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.util.LruCache
 import android.text.Editable
 import android.text.SpannableString
@@ -29,6 +31,7 @@ import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ProgressBar
 import android.widget.ScrollView
 import android.widget.TextView
 import org.json.JSONException
@@ -60,12 +63,63 @@ class MainActivity : Activity() {
     private lateinit var selectedDescription: TextView
     private lateinit var installButton: Button
     private lateinit var statusText: TextView
+    private lateinit var downloadProgress: ProgressBar
+    private lateinit var downloadProgressText: TextView
 
     private var apps: List<CatalogApp> = emptyList()
     private var selectedApp: CatalogApp? = null
     private var activeCategory = "All"
     private var visibleAppLimit = 36
     private var receiverRegistered = false
+    private var activeDownloadId: Long? = null
+    private val handlingDownloadIds = mutableSetOf<Long>()
+    private val mainHandler = Handler(Looper.getMainLooper())
+
+    private val downloadProgressPoll = object : Runnable {
+        override fun run() {
+            val id = activeDownloadId ?: return
+            Thread {
+                try {
+                    val progress = ApkDownloads.getProgress(this@MainActivity, id)
+                    runOnUiThread {
+                        if (activeDownloadId != id) return@runOnUiThread
+                        if (progress == null) {
+                            finishProgressPolling(id)
+                            handleDownload(id)
+                        } else if (progress.active) {
+                            val percent = if (progress.totalBytes > 0) {
+                                (progress.downloadedBytes * 100 / progress.totalBytes)
+                                    .coerceIn(0, 100).toInt()
+                            } else {
+                                -1
+                            }
+                            downloadProgress.isIndeterminate = percent < 0
+                            if (percent >= 0) downloadProgress.progress = percent
+                            downloadProgressText.text = if (percent >= 0) {
+                                "Downloading ${formatBytes(progress.downloadedBytes)} of " +
+                                    "${formatBytes(progress.totalBytes)} ($percent%)"
+                            } else {
+                                "Downloading app…"
+                            }
+                            mainHandler.postDelayed(this, 500)
+                        } else {
+                            downloadProgress.isIndeterminate = true
+                            downloadProgressText.text = "Verifying downloaded APK…"
+                            finishProgressPolling(id)
+                            handleDownload(id)
+                        }
+                    }
+                } catch (exception: Exception) {
+                    runOnUiThread {
+                        if (activeDownloadId == id) {
+                            setStatus("Could not check download progress: ${exception.message}")
+                            mainHandler.postDelayed(this, 1_000)
+                        }
+                    }
+                }
+            }.start()
+        }
+    }
 
     private val downloadReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -97,7 +151,9 @@ class MainActivity : Activity() {
             ApkDownloads.clearPendingInstall(this)
             launchInstaller(pendingUri)
         } else {
-            ApkDownloads.getTrackedDownloads(this).forEach { handleDownload(it) }
+            val trackedDownloads = ApkDownloads.getTrackedDownloads(this)
+            trackedDownloads.maxOrNull()?.let { startProgressPolling(it) }
+            trackedDownloads.forEach { handleDownload(it) }
         }
         renderApps()
         selectedApp?.let { selectApp(it) }
@@ -254,6 +310,19 @@ class MainActivity : Activity() {
         page.addView(installButton, LinearLayout.LayoutParams(dp(220), dp(54)).apply {
             topMargin = dp(14)
         })
+        downloadProgress = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
+            max = 100
+            visibility = View.GONE
+        }
+        page.addView(downloadProgress, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            dp(8)
+        ).apply { topMargin = dp(14) })
+        downloadProgressText = label("", 13, secondaryTextColor).apply {
+            visibility = View.GONE
+            setPadding(0, dp(6), 0, 0)
+        }
+        page.addView(downloadProgressText)
         statusText = label("", 14, secondaryTextColor).apply {
             setPadding(0, dp(14), 0, 0)
         }
@@ -379,10 +448,17 @@ class MainActivity : Activity() {
             if (rawApkUrl == null || !item.optBoolean("innoqHosted", false)) continue
             val minApi = item.optInt("minApi", 21)
             val maxApi = item.optInt("maxApi", Int.MAX_VALUE)
+            val supportedAbis = item.optJSONArray("supportedAbis")?.let { abis ->
+                (0 until abis.length()).mapNotNull { abiIndex ->
+                    abis.optString(abiIndex).takeIf { it.isNotBlank() }
+                }
+            }.orEmpty()
             val versionCode = item.optLong("versionCode", -1L).takeIf { it > 0L }
 
             if (!item.optBoolean("tvSupported", false)) continue
             if (minApi > Build.VERSION.SDK_INT || maxApi < Build.VERSION.SDK_INT) continue
+            if (supportedAbis.isNotEmpty() &&
+                supportedAbis.none { it in Build.SUPPORTED_ABIS }) continue
             if (!packageName.matches(Regex("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+"))) {
                 throw IOException("Invalid package name for \"$name\".")
             }
@@ -558,12 +634,13 @@ class MainActivity : Activity() {
             app.apkUrl != null -> "Open app"
             else -> "APK unavailable"
         }
-        installButton.isEnabled = app.apkUrl != null && app.sha256 != null
+        installButton.isEnabled = app.apkUrl != null && app.sha256 != null &&
+            activeDownloadId == null
         installButton.alpha = if (installButton.isEnabled) 1f else 0.55f
-        setStatus(if (installButton.isEnabled) {
-            ""
-        } else {
-            "This app has no verified APK in the Innoq collection."
+        setStatus(when {
+            activeDownloadId != null -> "An app is downloading. Please wait for it to finish."
+            installButton.isEnabled -> ""
+            else -> "This app has no verified APK in the Innoq collection."
         })
     }
 
@@ -574,7 +651,8 @@ class MainActivity : Activity() {
             app.versionCode != null &&
             app.versionCode > installedVersion
         if (installedVersion != null && !updateAvailable) {
-            val launchIntent = packageManager.getLaunchIntentForPackage(app.packageName)
+            val launchIntent = packageManager.getLeanbackLaunchIntentForPackage(app.packageName)
+                ?: packageManager.getLaunchIntentForPackage(app.packageName)
             if (launchIntent == null) {
                 setStatus("The installed app does not provide a launch action.")
                 return
@@ -661,6 +739,7 @@ class MainActivity : Activity() {
             return
         }
         installButton.isEnabled = false
+        installButton.alpha = 0.55f
         setStatus("Starting secure download…")
         Thread {
             try {
@@ -675,27 +754,60 @@ class MainActivity : Activity() {
                     downloadUri.toString(),
                     sha256
                 )
-                runOnUiThread { setStatus("Downloading ${app.name}. Android will show download progress.") }
-            } catch (exception: Exception) {
-                runOnUiThread { setStatus("Could not start download: ${exception.message ?: "unknown error"}") }
-            } finally {
                 runOnUiThread {
-                    installButton.isEnabled = true
-                    installButton.alpha = 1f
+                    setStatus("")
+                    startProgressPolling(id)
+                }
+            } catch (exception: Exception) {
+                runOnUiThread {
+                    setStatus("Could not start download: ${exception.message ?: "unknown error"}")
+                    selectApp(app)
                 }
             }
         }.start()
     }
 
+    private fun startProgressPolling(id: Long) {
+        activeDownloadId = id
+        installButton.isEnabled = false
+        installButton.alpha = 0.55f
+        downloadProgress.visibility = View.VISIBLE
+        downloadProgressText.visibility = View.VISIBLE
+        downloadProgress.isIndeterminate = true
+        downloadProgressText.text = "Starting download…"
+        mainHandler.removeCallbacks(downloadProgressPoll)
+        mainHandler.post(downloadProgressPoll)
+    }
+
+    private fun finishProgressPolling(id: Long) {
+        if (activeDownloadId != id) return
+        activeDownloadId = null
+        mainHandler.removeCallbacks(downloadProgressPoll)
+        downloadProgress.visibility = View.GONE
+        downloadProgressText.visibility = View.GONE
+        selectedApp?.let { selectApp(it) }
+    }
+
+    private fun formatBytes(bytes: Long): String {
+        val megabytes = bytes / (1024.0 * 1024.0)
+        return String.format(java.util.Locale.ROOT, "%.1f MB", megabytes)
+    }
+
     private fun handleDownload(id: Long) {
+        if (!handlingDownloadIds.add(id)) return
         Thread {
             try {
                 val result = ApkDownloads.inspect(this, id)
                 runOnUiThread {
+                    handlingDownloadIds.remove(id)
                     when {
                         result.pending -> Unit
-                        result.uri == null -> setStatus(result.error ?: "Download failed.")
+                        result.uri == null -> {
+                            finishProgressPolling(id)
+                            setStatus(result.error ?: "Download failed.")
+                        }
                         !canInstallPackages() -> {
+                            finishProgressPolling(id)
                             ApkDownloads.savePendingInstall(this, result.uri)
                             setStatus("Allow Innoq TV Store to install apps, then confirm the installation.")
                             val intent = Intent(
@@ -704,11 +816,18 @@ class MainActivity : Activity() {
                             )
                             startActivity(intent)
                         }
-                        else -> launchInstaller(result.uri)
+                        else -> {
+                            finishProgressPolling(id)
+                            launchInstaller(result.uri)
+                        }
                     }
                 }
             } catch (exception: Exception) {
-                runOnUiThread { setStatus("Could not verify the downloaded APK: ${exception.message}") }
+                runOnUiThread {
+                    handlingDownloadIds.remove(id)
+                    finishProgressPolling(id)
+                    setStatus("Could not verify the downloaded APK: ${exception.message}")
+                }
             }
         }.start()
     }
@@ -723,7 +842,7 @@ class MainActivity : Activity() {
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
             startActivity(intent)
-            setStatus("APK verified. Confirm the installation in Android's installer.")
+            setStatus("APK verified. Android's installer will ask you to confirm.")
         } catch (exception: Exception) {
             setStatus("Could not open Android's package installer: ${exception.message}")
         }
