@@ -8,7 +8,8 @@ data class CatalogApp(
     val description: String,
     val category: String,
     val version: String,
+    val versionCode: Long?,
     val apkUrl: String?,
     val sha256: String?,
-    val aptoideStoreUrl: String?
+    val iconUrl: String?
 )
